@@ -1,0 +1,965 @@
+<!doctype html>
+<html lang="es-AR" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Carta y pedido online · Zomma Tapas, Caballito</title>
+  <meta name="description" content="La carta completa de Zomma con precios: tapeos, bagels, burgers, brochettes, bruschettas, pinxos y dulces. Armá tu pedido y mandalo por WhatsApp. Retirando y pagando en efectivo, 10% menos.">
+  <meta name="theme-color" content="#15120F">
+  <link rel="canonical" href="https://zomma.com.ar/carta/">
+  <link rel="icon" href="https://zomma.com.ar/wp-content/uploads/2021/09/iconos-zomma-1-100x100.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="Carta y pedido online · Zomma Tapas">
+  <meta property="og:description" content="Armá tu pedido de tapas, bagels y burgers y mandalo por WhatsApp.">
+  <meta property="og:image" content="https://zomma.com.ar/wp-content/uploads/2021/11/Ponele-la-Tapa.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: { DEFAULT: '#15120F', 800: '#1E1915', 700: '#2A231D', 950: '#0E0C0A' },
+            crema: '#F4ECDF',
+            papel: '#FBF7F0',
+            pimenton: { DEFAULT: '#B23A1A', 600: '#982F13', 300: '#E8774F' },
+            azafran: '#E9A23B',
+            oliva: '#4F5C27',
+            humo: '#6B6259',
+            arena: '#BDB2A3',
+          },
+          fontFamily: {
+            display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style type="text/tailwindcss">
+    @layer components {
+      .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-semibold transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2; }
+      .btn-primary { @apply btn bg-pimenton text-white hover:bg-pimenton-600 shadow-[0_10px_30px_-10px_rgba(178,58,26,.7)] hover:-translate-y-0.5 focus-visible:outline-azafran; }
+      .btn-ghost-dark { @apply btn text-crema ring-1 ring-inset ring-crema/30 hover:bg-crema/10 hover:ring-crema/60 focus-visible:outline-azafran; }
+      .eyebrow { @apply text-[13px] font-semibold uppercase tracking-[0.22em]; }
+      .field { @apply w-full rounded-xl bg-papel px-4 py-3 text-[16px] text-ink ring-1 ring-inset ring-ink/10 placeholder:text-humo/80 focus:outline-none focus:ring-2 focus:ring-pimenton; }
+      .choice { @apply flex cursor-pointer items-center justify-center rounded-xl px-3 py-2.5 text-center text-sm font-semibold text-ink ring-1 ring-inset ring-ink/15 transition has-[:checked]:bg-ink has-[:checked]:text-crema has-[:checked]:ring-ink has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-pimenton; }
+    }
+  </style>
+  <style>
+    body { font-family: 'DM Sans', system-ui, sans-serif; font-size: 17px; -webkit-font-smoothing: antialiased; }
+    .grain { position: relative; isolation: isolate; }
+    .grain::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .07;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .cat-section { scroll-margin-top: 168px; }
+    /* Buscador plegado en una lupa: así entran todas las categorías en la barra */
+    .buscador { width: 2.5rem; transition: width .3s cubic-bezier(.2,.8,.2,1); }
+    .buscador input { opacity: 0; pointer-events: none; transition: opacity .2s; }
+    .buscando .buscador { width: 18rem; }
+    .buscando .buscador input { opacity: 1; pointer-events: auto; }
+    .buscando #search-toggle { background: transparent; box-shadow: none; }
+    @media (max-width: 767px) { .buscando .buscador { width: 100%; } .buscando #chips-nav { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .buscador, .buscador input { transition: none; } }
+    .no-scrollbar { scrollbar-width: none; } .no-scrollbar::-webkit-scrollbar { display: none; }
+    .status-dot { width: .55rem; height: .55rem; border-radius: 999px; background: #8C8276; flex: none; }
+    .is-open .status-dot { background: #5FD38A; box-shadow: 0 0 0 4px rgba(95,211,138,.18); }
+    #mobile-menu[hidden], #sheet[hidden], #comanda[hidden] { display: none !important; }
+    .ticket {
+      --diente: 10px;
+      -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--diente) 51% repeat-x,
+                    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--diente) 51% repeat-x;
+              mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--diente) 51% repeat-x,
+                    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--diente) 51% repeat-x;
+    }
+    #comanda [hidden] { display: none !important; }
+    .menu-in { animation: fadeIn .25s ease-out; }
+    .sheet-in { animation: sheetIn .38s cubic-bezier(.2,.8,.2,1); }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes sheetIn { from { transform: translateY(100%); } to { transform: none; } }
+    .bump { animation: bump .45s cubic-bezier(.2,.8,.2,1); }
+    @keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.25); } 100% { transform: scale(1); } }
+    .flash { animation: flash 1.6s ease-out; }
+    @keyframes flash { 0%, 30% { box-shadow: 0 0 0 3px #B23A1A; } 100% { box-shadow: 0 0 0 3px transparent; } }
+    #toast { transition: opacity .25s ease, transform .3s cubic-bezier(.2,.8,.2,1); }
+    #toast.is-hidden { opacity: 0; transform: translate(-50%, -10px); pointer-events: none; }
+    #cart-bar { transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+    #cart-bar.is-hidden { transform: translateY(120%); }
+    .chip[aria-current="true"] { background: #15120F; color: #F4ECDF; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-papel text-ink">
+  <a href="#catalogo" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-full focus:bg-crema focus:px-5 focus:py-3 focus:font-semibold">Saltar a la carta</a>
+
+  <!-- HEADER -->
+  <header class="fixed inset-x-0 top-0 z-50 bg-ink text-crema">
+    <div class="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
+      <a href="../" class="shrink-0" aria-label="Zomma Tapas, volver al inicio">
+        <img src="https://zomma.com.ar/wp-content/uploads/2020/10/logo.png" alt="Zomma Tapas" width="500" height="142" class="h-9 w-auto sm:h-10">
+      </a>
+      <nav aria-label="Principal" class="hidden lg:block">
+        <ul class="flex items-center gap-8 text-[15px] font-medium text-arena">
+          <li><a class="transition hover:text-crema" href="../#tapeos">Tapeos</a></li>
+          <li><a class="relative text-crema after:absolute after:inset-x-0 after:-bottom-1.5 after:h-0.5 after:bg-pimenton-300" href="./" aria-current="page">Carta</a></li>
+          <li><a class="transition hover:text-crema" href="../#beneficios">Beneficios</a></li>
+          <li><a class="transition hover:text-crema" href="../#contacto">Dónde estamos</a></li>
+        </ul>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button type="button" id="header-cart" class="relative inline-flex items-center gap-2 rounded-full bg-pimenton px-4 py-2.5 text-[15px] font-semibold text-white transition hover:bg-pimenton-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azafran">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="hidden sm:inline">Tu pedido</span>
+          <span data-count class="grid h-6 min-w-6 place-items-center rounded-full bg-crema px-1.5 text-xs font-bold text-ink tabular-nums">0</span>
+        </button>
+        <button id="menu-toggle" type="button" class="grid h-11 w-11 place-items-center rounded-full text-crema ring-1 ring-inset ring-crema/25 transition hover:bg-crema/10 lg:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <div id="mobile-menu" class="menu-in fixed inset-0 z-[60] flex flex-col bg-ink text-crema grain lg:hidden" hidden role="dialog" aria-modal="true" aria-label="Menú">
+    <div class="flex h-[72px] items-center justify-between px-5 sm:px-8">
+      <img src="https://zomma.com.ar/wp-content/uploads/2020/10/logo.png" alt="Zomma Tapas" width="500" height="142" class="h-9 w-auto">
+      <button id="menu-close" type="button" class="grid h-11 w-11 place-items-center rounded-full ring-1 ring-inset ring-crema/25" aria-label="Cerrar menú">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <nav aria-label="Menú móvil" class="flex-1 overflow-y-auto px-5 pt-6 sm:px-8">
+      <ul class="space-y-1 font-display text-4xl font-bold tracking-tight">
+        <li><a class="mobile-link block border-b border-crema/10 py-4" href="../">Inicio</a></li>
+        <li><a class="mobile-link block border-b border-crema/10 py-4" href="../#tapeos">Tapeos</a></li>
+        <li><a class="mobile-link block border-b border-crema/10 py-4 text-pimenton-300" href="./" aria-current="page">Carta</a></li>
+        <li><a class="mobile-link block border-b border-crema/10 py-4" href="../#beneficios">Beneficios</a></li>
+        <li><a class="mobile-link block border-b border-crema/10 py-4" href="../#contacto">Dónde estamos</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <main>
+    <!-- INTRO -->
+    <section class="grain bg-ink pb-12 pt-28 text-crema lg:pb-16 lg:pt-36">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <p class="eyebrow text-azafran">· Carta online ·</p>
+        <h1 class="mt-4 font-display text-[2.9rem] font-extrabold leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">Armá tu pedido</h1>
+        <p class="mt-5 max-w-2xl text-lg leading-relaxed text-arena sm:text-xl">Sumá lo que quieras y mandanos el pedido por WhatsApp. Retirando por Doblas&nbsp;571 y pagando en efectivo, 10% menos.</p>
+        <div class="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-sm">
+          <p class="status flex items-center gap-2"><span class="status-dot"></span><span data-status>Consultá nuestros horarios</span></p>
+          <p class="text-arena">Delivery en 45 a 60 minutos</p>
+          <p class="text-arena">Precios de lista, octubre 2026</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOLBAR -->
+    <div class="sticky top-[72px] z-30 bg-papel/95 backdrop-blur">
+      <div id="toolbar" class="mx-auto flex max-w-7xl items-center gap-2 px-5 py-3 sm:px-8">
+        <div class="buscador relative h-10 shrink-0">
+          <label for="search" class="sr-only">Buscar en la carta</label>
+          <input id="search" type="search" placeholder="Buscar: salmón, veggie, bagel…" autocomplete="off" tabindex="-1" class="h-full w-full rounded-full bg-white pl-10 pr-4 text-[16px] ring-1 ring-inset ring-ink/10 placeholder:text-humo/80 focus:outline-none focus:ring-2 focus:ring-pimenton">
+          <button type="button" id="search-toggle" aria-label="Buscar en la carta" aria-expanded="false" aria-controls="search" class="absolute inset-y-0 left-0 grid w-10 place-items-center rounded-full bg-white text-ink ring-1 ring-inset ring-ink/10 transition hover:ring-ink/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pimenton">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </button>
+        </div>
+        <nav id="chips-nav" aria-label="Categorías" class="no-scrollbar -mr-5 min-w-0 flex-1 overflow-x-auto pr-5 sm:-mr-8 sm:pr-8 md:mr-0 md:pr-0">
+          <ul id="chips" class="flex gap-2 whitespace-nowrap"></ul>
+        </nav>
+      </div>
+    </div>
+
+    <!-- CATÁLOGO + PEDIDO -->
+    <div class="mx-auto grid max-w-7xl gap-10 px-5 pb-32 pt-8 sm:px-8 lg:grid-cols-12 lg:pb-24">
+      <div id="catalogo" class="lg:col-span-8">
+        <p id="no-results" class="hidden rounded-2xl bg-crema px-6 py-10 text-center text-humo" role="status"></p>
+      </div>
+      <aside class="hidden lg:col-span-4 lg:block" aria-label="Tu pedido">
+        <div id="cart-slot-desktop" class="no-scrollbar sticky top-[156px] max-h-[calc(100vh-176px)] overflow-y-auto rounded-3xl"></div>
+      </aside>
+    </div>
+
+    <!-- PANEL DEL PEDIDO (se ubica en el costado o en la hoja móvil) -->
+    <div id="cart-panel" class="rounded-3xl bg-white ring-1 ring-ink/5">
+      <div class="flex items-baseline justify-between gap-3 px-6 pt-6">
+        <h2 id="cart-title" class="font-display text-2xl font-bold">Tu pedido</h2>
+        <p id="cart-count-label" class="text-sm text-humo">Vacío</p>
+      </div>
+      <div id="cart-closed" class="mx-6 mt-4 hidden rounded-xl bg-crema px-4 py-3 text-sm"></div>
+      <div id="cart-empty" class="px-6 pb-8 pt-6 text-center">
+        <svg class="mx-auto h-10 w-10 text-arena" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <p class="mt-3 font-semibold">Todavía no sumaste nada</p>
+        <p class="mt-1 text-sm text-humo">Tocá “Agregar” en lo que quieras pedir.</p>
+      </div>
+      <ul id="cart-list" class="divide-y divide-ink/5 px-6" aria-live="polite"></ul>
+
+      <form id="cart-form" class="hidden space-y-5 px-6 pb-6 pt-4" novalidate>
+        <fieldset>
+          <legend class="text-sm font-semibold">Entrega</legend>
+          <div class="mt-2 grid grid-cols-2 gap-2">
+            <label class="choice"><input class="sr-only" type="radio" name="entrega" value="retiro" checked>Retiro en Doblas 571</label>
+            <label class="choice"><input class="sr-only" type="radio" name="entrega" value="delivery">Delivery</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend class="text-sm font-semibold">Pago</legend>
+          <div class="mt-2 grid grid-cols-2 gap-2">
+            <label class="choice"><input class="sr-only" type="radio" name="pago" value="efectivo" checked>Efectivo</label>
+            <label class="choice"><input class="sr-only" type="radio" name="pago" value="otro">Otro medio</label>
+          </div>
+        </fieldset>
+        <div>
+          <label for="nombre" class="text-sm font-semibold">Tu nombre</label>
+          <input id="nombre" name="nombre" class="field mt-2" autocomplete="given-name" maxlength="50" required aria-describedby="nombre-err">
+          <p id="nombre-err" class="mt-1.5 hidden text-sm font-semibold text-pimenton">Escribí tu nombre para el pedido.</p>
+        </div>
+        <fieldset id="direccion-wrap" class="hidden">
+          <legend class="text-sm font-semibold">Dirección de entrega</legend>
+          <div class="relative mt-2">
+            <label for="calle" class="text-xs font-semibold text-humo">Calle</label>
+            <input id="calle" name="calle" class="field mt-1" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="calle-lista" aria-describedby="direccion-err" autocomplete="off" maxlength="40" placeholder="Escribí y elegila de la lista">
+            <ul id="calle-lista" role="listbox" aria-label="Calles encontradas" class="absolute inset-x-0 top-full z-20 mt-1 hidden max-h-64 overflow-y-auto rounded-xl bg-white py-1 text-[15px] shadow-[0_18px_40px_-16px_rgba(70,35,10,.45)] ring-1 ring-ink/10"></ul>
+          </div>
+          <div class="mt-2 grid grid-cols-[2fr_3fr] gap-2">
+            <div>
+              <label for="altura" class="text-xs font-semibold text-humo">Número</label>
+              <input id="altura" name="altura" class="field mt-1" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="571" aria-describedby="direccion-err">
+            </div>
+            <div>
+              <label for="piso" class="text-xs font-semibold text-humo">Piso y depto <span class="font-normal">(opcional)</span></label>
+              <input id="piso" name="piso" class="field mt-1" autocomplete="off" maxlength="15" placeholder="3° B">
+            </div>
+          </div>
+          <p id="direccion-estado" class="mt-2 min-h-[1.25rem] text-sm" aria-live="polite"></p>
+          <p id="direccion-err" class="mt-1 hidden text-sm font-semibold text-pimenton"></p>
+        </fieldset>
+        <div>
+          <label for="notas" class="text-sm font-semibold">Aclaraciones <span class="font-normal text-humo">(opcional)</span></label>
+          <textarea id="notas" name="notas" rows="2" maxlength="100" class="field mt-2 resize-none" placeholder="Sin cebolla, timbre que no anda, para las 21…" aria-describedby="notas-count"></textarea>
+          <p id="notas-count" class="mt-1 text-right text-xs tabular-nums text-humo">0/100</p>
+        </div>
+
+        <div class="rounded-2xl bg-papel p-4">
+        <dl class="space-y-1.5 text-[15px]">
+          <div class="flex justify-between gap-4"><dt>Subtotal</dt><dd id="t-sub" class="tabular-nums">$0</dd></div>
+          <div id="row-desc1" class="hidden justify-between gap-4 text-oliva"><dt>Efectivo + retiro (10%)</dt><dd id="t-desc1" class="tabular-nums"></dd></div>
+          <div id="row-envio" class="hidden justify-between gap-4 text-humo"><dt>Envío</dt><dd id="t-envio" class="tabular-nums">A confirmar</dd></div>
+          <div class="flex items-baseline justify-between gap-4 border-t border-ink/10 pt-2 font-display text-xl font-bold"><dt>Total</dt><dd id="t-total" class="tabular-nums">$0</dd></div>
+        </dl>
+        <p class="mt-2 text-xs text-humo">Descuento de Club La Nación o Clarín 365 válido retirando por el local.</p>
+        </div>
+        <p id="hint" class="-mt-2 text-sm text-humo"></p>
+
+        <button type="submit" class="btn w-full bg-[#1F9D55] text-white shadow-[0_10px_30px_-12px_rgba(31,157,85,.8)] hover:bg-[#178548] focus-visible:outline-[#1F9D55]">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm4.52 11.99c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>
+          Ver comanda y enviar
+        </button>
+        <p class="text-center text-xs leading-relaxed text-humo">Vas a ver la comanda antes de mandarla por WhatsApp. Confirmamos el total y la demora por ahí.</p>
+        <button type="button" id="clear-cart" class="mx-auto block text-sm font-semibold text-humo underline underline-offset-4 hover:text-pimenton">Vaciar pedido</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-ink-950 pb-28 pt-14 text-arena lg:pb-14">
+    <div class="mx-auto flex max-w-7xl flex-col gap-8 px-5 sm:px-8 md:flex-row md:items-end md:justify-between">
+      <div>
+        <img src="https://zomma.com.ar/wp-content/uploads/2020/10/logo.png" alt="Zomma Tapas" width="500" height="142" loading="lazy" class="h-11 w-auto">
+        <p class="mt-4 max-w-sm">Doblas 571, Caballito. Martes a jueves de 12 a 23 h, viernes y sábados de 12 a 23:30 h, domingos de 19 a 23:30 h. Lunes descansamos.</p>
+      </div>
+      <ul class="space-y-2 text-[15px]">
+        <li><a class="hover:text-crema" href="tel:+541149213662">Tel. 4921 3662</a></li>
+        <li><a class="hover:text-crema" href="https://wa.me/5491162879400" target="_blank" rel="noopener">WhatsApp 11 6287 9400</a></li>
+        <li><a class="hover:text-crema" href="https://pedidos.masdelivery.com/zomma" target="_blank" rel="noopener">También en nuestra app</a></li>
+        <li><a class="hover:text-crema" href="../">Volver al inicio</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- BARRA MÓVIL DEL PEDIDO -->
+  <div id="cart-bar" class="is-hidden fixed inset-x-0 bottom-0 z-40 px-4 pt-3 lg:hidden" style="padding-bottom: max(.75rem, env(safe-area-inset-bottom));">
+    <button type="button" id="cart-bar-btn" class="flex w-full items-center justify-between gap-3 rounded-full bg-pimenton px-5 py-3.5 font-semibold text-white shadow-[0_16px_40px_-12px_rgba(0,0,0,.55)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azafran">
+      <span class="flex items-center gap-2.5"><span data-count class="grid h-7 min-w-7 place-items-center rounded-full bg-crema px-1.5 text-sm font-bold text-ink tabular-nums">0</span>Ver pedido</span>
+      <span id="bar-total" class="tabular-nums">$0</span>
+    </button>
+  </div>
+
+  <!-- HOJA MÓVIL DEL PEDIDO -->
+  <div id="sheet" class="fixed inset-0 z-[60] lg:hidden" hidden>
+    <div class="menu-in absolute inset-0 bg-ink/60" data-close></div>
+    <div class="sheet-in absolute inset-x-0 bottom-0 max-h-[92svh] overflow-y-auto rounded-t-3xl bg-papel pb-[env(safe-area-inset-bottom)]" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+      <div class="sticky top-0 z-10 flex items-center justify-between bg-papel/95 px-5 py-3 backdrop-blur">
+        <span class="mx-auto h-1.5 w-12 rounded-full bg-ink/15" aria-hidden="true"></span>
+        <button type="button" data-close class="absolute right-4 top-2 grid h-10 w-10 place-items-center rounded-full bg-white ring-1 ring-ink/10" aria-label="Cerrar pedido">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div id="cart-slot-mobile" class="px-3 pb-4"></div>
+    </div>
+  </div>
+
+  <!-- COMANDA -->
+  <div id="comanda" class="fixed inset-0 z-[75]" hidden>
+    <div class="menu-in absolute inset-0 bg-ink/75" data-cclose></div>
+    <div class="sheet-in absolute inset-x-0 bottom-0 max-h-[94svh] overflow-y-auto rounded-t-3xl bg-papel px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-5 sm:inset-x-auto sm:bottom-auto sm:left-1/2 sm:top-1/2 sm:w-[30rem] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:animate-none sm:rounded-3xl sm:p-7" role="dialog" aria-modal="true" aria-labelledby="comanda-title">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h2 id="comanda-title" class="font-display text-2xl font-extrabold">Tu comanda <span id="comanda-num" class="text-pimenton"></span></h2>
+          <p class="mt-1 text-sm text-humo">Revisala antes de mandarla.</p>
+        </div>
+        <button type="button" data-cclose class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white ring-1 ring-ink/10" aria-label="Cerrar comanda">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="ticket mx-auto mt-5 w-fit max-w-full overflow-x-auto bg-white px-5 py-6 shadow-[0_18px_40px_-22px_rgba(21,18,15,.55)] ring-1 ring-ink/10">
+        <div id="comanda-ticket" class="w-[28ch] font-mono text-[12.5px] leading-[1.45] text-ink sm:text-[13px]"></div>
+      </div>
+      <div class="mt-5 space-y-3">
+        <button type="button" id="c-whatsapp" class="btn w-full bg-[#1F9D55] text-white hover:bg-[#178548] focus-visible:outline-[#1F9D55]">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm4.52 11.99c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>
+          Enviar pedido por WhatsApp
+        </button>
+        <div id="c-pasos" class="rounded-2xl bg-crema p-4 text-sm leading-relaxed" role="status" aria-live="polite" hidden></div>
+        <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+          <button type="button" id="c-copiar" class="text-sm font-semibold text-ink underline underline-offset-4 hover:text-pimenton">Copiar el pedido</button>
+          <button type="button" id="c-done" class="text-sm font-semibold text-pimenton underline underline-offset-4" hidden>Ya la mandé: empezar un pedido nuevo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AVISO -->
+  <div id="toast" class="is-hidden fixed left-1/2 top-[84px] z-[70] flex max-w-[92vw] -translate-x-1/2 items-center gap-3 rounded-full bg-ink py-2.5 pl-5 pr-2 text-sm text-crema shadow-[0_16px_40px_-12px_rgba(0,0,0,.6)]" role="status" aria-live="polite">
+    <span id="toast-text"></span>
+    <button type="button" id="toast-open" class="rounded-full bg-crema px-3 py-1.5 text-xs font-bold text-ink">Ver pedido</button>
+  </div>
+
+  <script src="../assets/catalogo.js"></script>
+  <script src="../assets/zomma.js"></script>
+  <script src="../assets/planilla.js"></script>
+  <script src="../assets/envio.js"></script>
+  <script type="module">
+    await Zomma.cartaLista;
+    const CARTA = window.ZOMMA_CARTA;
+    const IMG = window.ZOMMA_IMG;
+    const { pesos } = Zomma;
+    const WHATSAPP = '5491161143346'; // PRUEBA: número de Joaquín. Volver a '5491162879400' (Zomma) antes de publicar.
+    const MAX_UNIDADES = 20; // por producto
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    const ICON = {
+      plus: '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+      minus: '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>',
+      beer: '<svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 11h1a3 3 0 0 1 0 6h-1"/><path d="M9 12v6M13 12v6"/><path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z"/><path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/></svg>',
+      utensils: '<svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>',
+    };
+
+    // ---------- estado ----------
+    const guardado = Zomma.leerPedido();
+    const pedido = {
+      items: guardado.items || {},
+      entrega: guardado.entrega === 'delivery' ? 'delivery' : 'retiro',
+      pago: guardado.pago === 'otro' ? 'otro' : 'efectivo',
+    };
+    for (const id of Object.keys(pedido.items)) {
+      if (!Zomma.producto(id) || !(pedido.items[id] > 0)) delete pedido.items[id];
+      else pedido.items[id] = Math.min(MAX_UNIDADES, pedido.items[id]);
+    }
+    const guardar = () => Zomma.guardarPedido(pedido);
+
+    // ---------- catálogo ----------
+    const catalogo = document.getElementById('catalogo');
+    const media = (it, size) => it.img
+      ? `<img src="${IMG(it.img)}" alt="" width="112" height="112" loading="lazy" class="${size} shrink-0 rounded-xl bg-ink object-cover">`
+      : `<span class="${size} grid shrink-0 place-items-center rounded-xl bg-ink text-azafran">${ICON[it.icon] || ''}</span>`;
+
+    const tope = (q) => (q >= MAX_UNIDADES ? `disabled title="Máximo ${MAX_UNIDADES} unidades por producto"` : '');
+
+    function actionHTML(it) {
+      const q = pedido.items[it.id] || 0;
+      if (!q) return `<button type="button" data-add="${it.id}" class="inline-flex items-center gap-1.5 rounded-full bg-pimenton px-4 py-2 text-sm font-semibold text-white transition hover:bg-pimenton-600 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pimenton" aria-label="Agregar ${esc(it.n)} al pedido">${ICON.plus}Agregar</button>`;
+      return `<div class="inline-flex items-center gap-1 rounded-full bg-ink p-1 text-crema">
+        <button type="button" data-dec="${it.id}" class="grid h-8 w-8 place-items-center rounded-full transition hover:bg-white/10 active:scale-90" aria-label="Quitar un ${esc(it.n)}">${ICON.minus}</button>
+        <span class="min-w-[2ch] text-center text-sm font-bold tabular-nums">${q}</span>
+        <button type="button" data-add="${it.id}" ${tope(q)} class="grid h-8 w-8 place-items-center rounded-full transition hover:bg-white/10 active:scale-90 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent" aria-label="Sumar otro ${esc(it.n)}">${ICON.plus}</button>
+      </div>`;
+    }
+
+    function tagsHTML(it) {
+      return [
+        it.badge ? `<span class="rounded-full bg-[#FF2E93] px-2.5 py-0.5 font-semibold text-ink">${esc(it.badge)}</span>` : '',
+        it.u ? `<span class="rounded-full bg-crema px-2.5 py-0.5 font-semibold">${esc(it.u)}</span>` : '',
+        it.veggie ? '<span class="rounded-full bg-oliva/10 px-2.5 py-0.5 font-semibold text-oliva">Veggie</span>' : '',
+      ].join('');
+    }
+
+    catalogo.insertAdjacentHTML('afterbegin', CARTA.map((cat) => `
+      <section id="cat-${cat.id}" class="cat-section pb-10" aria-labelledby="h-${cat.id}">
+        <div class="mb-4 flex items-baseline justify-between gap-4">
+          <h2 id="h-${cat.id}" class="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">${esc(cat.nombre)}</h2>
+          <span class="text-sm text-humo">${cat.items.length} ${cat.items.length === 1 ? 'opción' : 'opciones'}</span>
+        </div>
+        <div class="grid gap-3 sm:grid-cols-2">
+          ${cat.items.map((it) => `
+            <article id="p-${it.id}" class="product flex gap-4 rounded-2xl bg-white p-3 pr-4 ring-1 ring-ink/5 transition hover:shadow-[0_16px_32px_-20px_rgba(70,35,10,.45)]" data-search="${esc(norm(`${it.n} ${it.d} ${cat.nombre} ${it.veggie ? 'veggie vegetariano' : ''} ${it.sinTacc ? 'sin tacc celiaco gluten' : ''}`))}">
+              ${media(it, 'h-24 w-24 sm:h-28 sm:w-28')}
+              <div class="flex min-w-0 flex-1 flex-col">
+                <div class="flex items-start justify-between gap-2"><h3 class="font-display text-lg font-bold leading-tight">${esc(it.n)}</h3>${it.sinTacc ? Zomma.sinTaccHTML : ''}</div>
+                <p class="mt-1 text-[15px] leading-snug text-humo">${esc(it.d)}</p>
+                ${tagsHTML(it) ? `<div class="mt-2 flex flex-wrap gap-1.5 text-xs">${tagsHTML(it)}</div>` : ''}
+                <div class="mt-auto flex items-center justify-between gap-3 pt-3">
+                  <span class="font-display text-lg font-bold tabular-nums">${pesos(it.precio)}</span>
+                  <div data-action="${it.id}">${actionHTML(it)}</div>
+                </div>
+              </div>
+            </article>`).join('')}
+        </div>
+      </section>`).join(''));
+
+    // ---------- chips y búsqueda ----------
+    const chips = document.getElementById('chips');
+    chips.innerHTML = CARTA.map((c) => `<li><a class="chip block rounded-full bg-white px-4 py-2 text-sm font-semibold ring-1 ring-inset ring-ink/10 transition hover:ring-ink/30" href="#cat-${c.id}">${esc(c.nombre)}</a></li>`).join('');
+    const chipLinks = [...chips.querySelectorAll('a')];
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        chipLinks.forEach((a) => {
+          const on = a.getAttribute('href') === '#' + e.target.id;
+          a.setAttribute('aria-current', on ? 'true' : 'false');
+          if (on) chips.parentElement.scrollTo({ left: a.offsetLeft - 20, behavior: 'smooth' });
+        });
+      });
+    }, { rootMargin: '-180px 0px -65% 0px' });
+    document.querySelectorAll('.cat-section').forEach((s) => spy.observe(s));
+
+    const toolbar = document.getElementById('toolbar');
+    const search = document.getElementById('search');
+    const searchToggle = document.getElementById('search-toggle');
+    function abrirBuscador(abrir) {
+      toolbar.classList.toggle('buscando', abrir);
+      searchToggle.setAttribute('aria-expanded', String(abrir));
+      search.tabIndex = abrir ? 0 : -1;
+      if (abrir) search.focus();
+      else if (search.value) { search.value = ''; search.dispatchEvent(new Event('input')); }
+    }
+    // mousedown sin foco: si no, el blur del campo lo cierra y el click lo vuelve a abrir.
+    searchToggle.addEventListener('mousedown', (e) => e.preventDefault());
+    searchToggle.addEventListener('click', () => abrirBuscador(!toolbar.classList.contains('buscando')));
+    search.addEventListener('keydown', (e) => { if (e.key === 'Escape') { abrirBuscador(false); searchToggle.focus(); } });
+    search.addEventListener('blur', () => { if (!search.value.trim()) abrirBuscador(false); });
+
+    const noResults = document.getElementById('no-results');
+    search.addEventListener('input', (e) => {
+      const q = norm(e.target.value.trim());
+      let total = 0;
+      document.querySelectorAll('.cat-section').forEach((sec) => {
+        let visibles = 0;
+        sec.querySelectorAll('.product').forEach((p) => {
+          const ok = !q || p.dataset.search.includes(q);
+          p.hidden = !ok;
+          if (ok) visibles++;
+        });
+        sec.hidden = visibles === 0;
+        total += visibles;
+      });
+      noResults.classList.toggle('hidden', total > 0);
+      noResults.textContent = total ? '' : `No encontramos “${e.target.value.trim()}” en la carta.`;
+    });
+
+    // ---------- panel del pedido ----------
+    const panel = document.getElementById('cart-panel');
+    const wide = matchMedia('(min-width: 1024px)');
+    const placePanel = () => document.getElementById(wide.matches ? 'cart-slot-desktop' : 'cart-slot-mobile').appendChild(panel);
+    placePanel();
+    wide.addEventListener('change', () => { placePanel(); if (wide.matches) closeSheet(false); });
+
+    const form = document.getElementById('cart-form');
+    form.entrega.value = pedido.entrega;
+    form.pago.value = pedido.pago;
+
+    // ---------- dirección y envío ----------
+    // La calle se elige de la lista del normalizador de la Ciudad (así no llegan calles mal escritas) y con el número
+    // se calculan las cuadras hasta Doblas 571. Si el servicio no responde, se acepta lo escrito y el envío queda a confirmar.
+    let rangos = [];
+    Zomma.envios().then((r) => { rangos = r; pintarEnvio(); renderCart(); });
+    const dir = { calle: null, estado: 'vacia', texto: '', ubicada: null, cuadras: null }; // estado: vacia | buscando | ok | altura | sin-servicio
+    const calleInput = form.calle;
+    const alturaInput = form.altura;
+    const listaCalles = document.getElementById('calle-lista');
+    const estadoDir = document.getElementById('direccion-estado');
+    const errDir = document.getElementById('direccion-err');
+    let opciones = [], activa = -1, nCalles = 0, nUbicar = 0, tCalle, tAltura;
+
+    const etiquetaCalle = (c) => Zomma.envio.titulo(c.calle) + (c.partido === 'CABA' ? '' : `, ${c.partido}`);
+    const precioEnvio = () => (dir.estado === 'ok' ? Zomma.envio.precio(dir.cuadras, rangos) : null);
+    const avisarDir = (texto) => { errDir.textContent = texto; errDir.classList.toggle('hidden', !texto); };
+
+    function pintarEnvio() {
+      const p = precioEnvio();
+      estadoDir.textContent = {
+        vacia: '',
+        buscando: 'Buscando la dirección…',
+        ok: `✓ ${dir.texto} · ${p != null ? `envío ${pesos(p)}` : 'envío a confirmar por WhatsApp'}`,
+        altura: `No encontramos el ${alturaInput.value.trim()} de ${dir.calle ? etiquetaCalle(dir.calle) : 'esa calle'}. Revisá el número.`,
+        'sin-servicio': 'No pudimos verificar la dirección. Podés seguir igual: el envío se confirma por WhatsApp.',
+      }[dir.estado];
+      estadoDir.className = `mt-2 min-h-[1.25rem] text-sm ${{ ok: 'font-semibold text-oliva', altura: 'font-semibold text-pimenton' }[dir.estado] || 'text-humo'}`;
+    }
+
+    function cerrarLista() {
+      listaCalles.classList.add('hidden');
+      calleInput.setAttribute('aria-expanded', 'false');
+      calleInput.removeAttribute('aria-activedescendant');
+      activa = -1;
+    }
+    function pintarLista() {
+      listaCalles.innerHTML = opciones.length
+        ? opciones.map((o, i) => `<li id="calle-op-${i}" role="option" aria-selected="${i === activa}" data-op="${i}" class="cursor-pointer px-4 py-2.5 ${i === activa ? 'bg-crema' : 'hover:bg-papel'}">${esc(etiquetaCalle(o))}${o.altura ? ` <b>${esc(o.altura)}</b>` : ''}</li>`).join('')
+        : '<li class="px-4 py-2.5 text-humo">No encontramos esa calle. Probá escribiéndola de otra forma.</li>';
+      listaCalles.classList.remove('hidden');
+      calleInput.setAttribute('aria-expanded', 'true');
+      if (activa >= 0) calleInput.setAttribute('aria-activedescendant', `calle-op-${activa}`);
+      else calleInput.removeAttribute('aria-activedescendant');
+    }
+    function elegirCalle(o) {
+      dir.calle = { calle: o.calle, partido: o.partido };
+      calleInput.value = etiquetaCalle(o);
+      if (o.altura) alturaInput.value = o.altura;
+      cerrarLista();
+      avisarDir('');
+      if (alturaInput.value) ubicar(); else alturaInput.focus();
+    }
+
+    async function ubicar() {
+      clearTimeout(tAltura);
+      const altura = alturaInput.value.trim();
+      if (!dir.calle || !altura) return;
+      const n = ++nUbicar;
+      dir.estado = 'buscando';
+      pintarEnvio();
+      let r, fallo = false;
+      try { r = await Zomma.envio.ubicar(dir.calle, altura); } catch { fallo = true; }
+      if (n !== nUbicar) return; // ya hay una búsqueda más nueva
+      Object.assign(dir, fallo ? { estado: 'sin-servicio' } : r ? { estado: 'ok', texto: r.texto, ubicada: r, cuadras: r.cuadras } : { estado: 'altura' });
+      pintarEnvio();
+      renderCart();
+    }
+
+    calleInput.addEventListener('input', () => {
+      Object.assign(dir, { calle: null, estado: 'vacia' });
+      nUbicar++;
+      avisarDir('');
+      pintarEnvio();
+      renderCart();
+      clearTimeout(tCalle);
+      const texto = calleInput.value.trim();
+      if (texto.length < 3) { cerrarLista(); return; }
+      tCalle = setTimeout(async () => {
+        const n = ++nCalles;
+        try {
+          const r = await Zomma.envio.sugerencias(texto);
+          if (n !== nCalles) return;
+          opciones = r.slice(0, 8);
+          activa = -1;
+          pintarLista();
+        } catch {
+          if (n !== nCalles) return;
+          cerrarLista();
+          dir.estado = 'sin-servicio';
+          pintarEnvio();
+        }
+      }, 250);
+    });
+    calleInput.addEventListener('keydown', (e) => {
+      if (listaCalles.classList.contains('hidden') || !opciones.length) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        activa = (activa + (e.key === 'ArrowDown' ? 1 : -1) + opciones.length) % opciones.length;
+        pintarLista();
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        elegirCalle(opciones[Math.max(activa, 0)]);
+      } else if (e.key === 'Escape') cerrarLista();
+    });
+    listaCalles.addEventListener('mousedown', (e) => e.preventDefault()); // que el campo no pierda el foco antes del click
+    listaCalles.addEventListener('click', (e) => {
+      const li = e.target.closest('[data-op]');
+      if (li) elegirCalle(opciones[+li.dataset.op]);
+    });
+    calleInput.addEventListener('blur', cerrarLista);
+    alturaInput.addEventListener('input', () => {
+      alturaInput.value = alturaInput.value.replace(/\D/g, '');
+      Object.assign(dir, { estado: 'vacia' });
+      nUbicar++;
+      avisarDir('');
+      pintarEnvio();
+      renderCart();
+      clearTimeout(tAltura);
+      if (dir.calle && alturaInput.value) tAltura = setTimeout(ubicar, 600);
+    });
+
+    // Revisa la dirección antes de armar la comanda. Devuelve el campo con problemas o null.
+    async function revisarDireccion() {
+      if (dir.calle && alturaInput.value && ['vacia', 'buscando', 'sin-servicio'].includes(dir.estado)) await ubicar();
+      const libre = dir.estado === 'sin-servicio'; // sin servicio se acepta la calle tal como la escribió
+      const problema = !calleInput.value.trim() ? ['Escribí la calle de la entrega.', calleInput]
+        : !dir.calle && !libre ? ['Elegí la calle de la lista que aparece al escribir.', calleInput]
+        : !alturaInput.value ? ['Falta el número de la calle.', alturaInput]
+        : dir.estado === 'altura' ? ['Ese número no existe en esa calle. Revisalo.', alturaInput]
+        : null;
+      avisarDir(problema ? problema[0] : '');
+      return problema ? problema[1] : null;
+    }
+    // Calle, altura y piso por separado: en la comanda van en renglones distintos para que no se corten.
+    function direccionPartes() {
+      const ok = dir.estado === 'ok';
+      return { calle: ok ? dir.ubicada.calle : calleInput.value.trim(), altura: ok ? dir.ubicada.altura : alturaInput.value, piso: form.piso.value.trim() };
+    }
+
+    function totales() {
+      const lineas = Object.entries(pedido.items).map(([id, q]) => ({ it: Zomma.producto(id), q })).filter((l) => l.it);
+      const sub = lineas.reduce((a, l) => a + l.it.precio * l.q, 0);
+      const efectivoRetiro = pedido.entrega === 'retiro' && pedido.pago === 'efectivo';
+      const desc1 = efectivoRetiro ? Math.round(sub * 0.1) : 0;
+      const delivery = pedido.entrega === 'delivery';
+      const envio = delivery ? precioEnvio() : null;
+      return { lineas, sub, desc1, envio, total: sub - desc1 + (envio || 0), efectivoRetiro, cantidad: lineas.reduce((a, l) => a + l.q, 0) };
+    }
+
+    function renderCart() {
+      const t = totales();
+      document.querySelectorAll('[data-count]').forEach((el) => { el.textContent = t.cantidad; });
+      document.getElementById('cart-count-label').textContent = t.cantidad ? `${t.cantidad} ${t.cantidad === 1 ? 'producto' : 'productos'}` : 'Vacío';
+      document.getElementById('cart-empty').classList.toggle('hidden', t.cantidad > 0);
+      form.classList.toggle('hidden', t.cantidad === 0);
+      document.getElementById('cart-list').innerHTML = t.lineas.map(({ it, q }) => `
+        <li class="flex items-center gap-3 py-3">
+          ${media(it, 'h-12 w-12')}
+          <div class="min-w-0 flex-1">
+            <p class="font-semibold leading-tight">${esc(it.n)}</p>
+            <p class="text-sm tabular-nums text-humo">${pesos(it.precio)} c/u</p>
+          </div>
+          <div class="flex flex-col items-end gap-1.5">
+            <span class="font-semibold tabular-nums">${pesos(it.precio * q)}</span>
+            <div class="inline-flex items-center gap-0.5 rounded-full bg-papel p-0.5 ring-1 ring-ink/10">
+              <button type="button" data-dec="${it.id}" class="grid h-7 w-7 place-items-center rounded-full hover:bg-white" aria-label="Quitar un ${esc(it.n)}">${ICON.minus}</button>
+              <span class="min-w-[2ch] text-center text-sm font-bold tabular-nums">${q}</span>
+              <button type="button" data-add="${it.id}" ${tope(q)} class="grid h-7 w-7 place-items-center rounded-full hover:bg-white disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent" aria-label="Sumar otro ${esc(it.n)}">${ICON.plus}</button>
+            </div>
+          </div>
+        </li>`).join('');
+
+      document.getElementById('t-sub').textContent = pesos(t.sub);
+      const r1 = document.getElementById('row-desc1');
+      r1.classList.toggle('hidden', !t.desc1); r1.classList.toggle('flex', !!t.desc1);
+      document.getElementById('t-desc1').textContent = '−' + pesos(t.desc1);
+      const envio = document.getElementById('row-envio');
+      envio.classList.toggle('hidden', pedido.entrega !== 'delivery'); envio.classList.toggle('flex', pedido.entrega === 'delivery');
+      document.getElementById('t-envio').textContent = t.envio != null ? pesos(t.envio) : 'A confirmar';
+      document.getElementById('t-total').textContent = pesos(t.total);
+      document.getElementById('bar-total').textContent = pesos(t.total);
+      document.getElementById('cart-bar').classList.toggle('is-hidden', t.cantidad === 0);
+      document.getElementById('direccion-wrap').classList.toggle('hidden', pedido.entrega !== 'delivery');
+
+      const hint = document.getElementById('hint');
+      hint.textContent = t.efectivoRetiro ? '' : 'Retirando por Doblas 571 y pagando en efectivo tenés 10% menos.';
+      hint.hidden = t.efectivoRetiro;
+    }
+
+    function renderAction(id) {
+      const it = Zomma.producto(id);
+      const slot = document.querySelector(`[data-action="${id}"]`);
+      if (it && slot) slot.innerHTML = actionHTML(it);
+    }
+
+    // ---------- sumar y quitar ----------
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function avisar(texto) {
+      if (!document.getElementById('sheet').hidden) return;
+      document.getElementById('toast-text').textContent = texto;
+      document.getElementById('toast-open').hidden = wide.matches;
+      toast.classList.remove('is-hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('is-hidden'), 2600);
+    }
+    function cambiar(id, delta) {
+      const it = Zomma.producto(id);
+      if (!it) return;
+      const q = Math.max(0, Math.min(MAX_UNIDADES, (pedido.items[id] || 0) + delta));
+      if (q === (pedido.items[id] || 0)) return;
+      if (q) pedido.items[id] = q; else delete pedido.items[id];
+      guardar();
+      renderAction(id);
+      renderCart();
+      if (delta > 0) {
+        avisar(`Sumaste ${it.n}`);
+        document.querySelectorAll('[data-count]').forEach((el) => { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); });
+      }
+    }
+    document.addEventListener('click', (e) => {
+      const add = e.target.closest('[data-add]');
+      const dec = e.target.closest('[data-dec]');
+      if (add) cambiar(add.dataset.add, 1);
+      else if (dec) cambiar(dec.dataset.dec, -1);
+    });
+    document.getElementById('clear-cart').addEventListener('click', () => {
+      const ids = Object.keys(pedido.items);
+      pedido.items = {};
+      guardar();
+      ids.forEach(renderAction);
+      renderCart();
+    });
+
+    // ---------- formulario ----------
+    form.addEventListener('change', (e) => {
+      if (e.target.name === 'entrega') pedido.entrega = e.target.value;
+      if (e.target.name === 'pago') pedido.pago = e.target.value;
+      guardar();
+      renderCart();
+    });
+    const notasCount = document.getElementById('notas-count');
+    const contarNotas = () => { notasCount.textContent = `${form.notas.value.length}/100`; };
+    form.notas.addEventListener('input', contarNotas);
+    form.nombre.addEventListener('input', () => document.getElementById('nombre-err').classList.add('hidden'));
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!totales().cantidad) return;
+      const nombre = form.nombre.value.trim();
+      let primero = null;
+      if (!nombre) { document.getElementById('nombre-err').classList.remove('hidden'); primero = form.nombre; }
+      if (pedido.entrega === 'delivery') primero = (await revisarDireccion()) || primero;
+      if (primero) { primero.focus(); return; }
+      document.getElementById('nombre-err').classList.add('hidden');
+      mostrarComanda(armarOrden(totales(), nombre, pedido.entrega === 'delivery' ? direccionPartes() : null));
+    });
+
+    // ---------- orden: número, fecha y textos ----------
+    function armarOrden(t, nombre, direccion) {
+      const p = Object.fromEntries(new Intl.DateTimeFormat('es-AR', { timeZone: 'America/Argentina/Buenos_Aires', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+        .formatToParts(new Date()).map((x) => [x.type, x.value]));
+      return {
+        numero: `#${p.day}${p.month}-${Math.floor(1000 + Math.random() * 9000)}`,
+        fecha: `${p.day}/${p.month} ${p.hour}:${p.minute} h`,
+        nombre,
+        direccion,
+        entrega: pedido.entrega,
+        pago: pedido.pago === 'efectivo' ? 'Efectivo' : 'Otro medio (a coordinar)',
+        notas: form.notas.value.trim(),
+        t,
+      };
+    }
+
+    // ---------- comanda en texto ----------
+    // Ticket de ancho fijo entre ``` para que WhatsApp lo muestre en monoespaciada (28 columnas entran en un celular chico).
+    // WhatsApp no aplica negrita dentro de ```, así que el nombre y la dirección del cliente cortan el bloque y van en letra normal.
+    // El encabezado va fuera del bloque (ningún bloque puede empezar con espacios) y se centra con espacios de cifra (U+2007),
+    // más angostos que un carácter monoespaciado. Sangrías ajustadas a mano mirando el mensaje en WhatsApp.
+    const ANCHO = 28;
+    const FS = ' ';
+    const limpio = (s) => String(s).normalize('NFC').replace(/[−–—]/g, '-').replace(/×/g, 'x').replace(/`/g, "'").replace(/\s+/g, ' ').trim();
+    const sinMarcas = (s) => limpio(s).replace(/[*_~]/g, '');
+    const fila = (a, b) => a + ' '.repeat(Math.max(1, ANCHO - a.length - b.length)) + b;
+    const raya = (c = '_') => c.repeat(ANCHO);
+
+    function partir(str, max) {
+      const lines = [];
+      let line = '';
+      for (let w of limpio(str).split(' ')) {
+        while (w.length > max) { if (line) { lines.push(line); line = ''; } lines.push(w.slice(0, max)); w = w.slice(max); }
+        const test = line ? `${line} ${w}` : w;
+        if (test.length > max && line) { lines.push(line); line = w; } else line = test;
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    function comandaTexto(o) {
+      const { t } = o;
+      const partes = [];
+      const mono = (...ls) => ls.forEach((x) => partes.push(['mono', x]));
+      const negrita = (x, sangria = 0) => partes.push(['negrita', x, sangria]);
+      const normal = (x, sangria = 0) => partes.push(['normal', x, sangria]);
+
+      normal('Z O M M A', 17);
+      normal('· TAPAS ·', 19);
+      normal('Doblas 571 · Caballito', 6);
+      mono(raya(), fila('COMANDA', o.fecha.replace(' h', '')), fila(o.numero, o.entrega === 'delivery' ? '[DELIVERY]' : '[RETIRO]'), raya());
+      mono('CLIENTE'); negrita(sinMarcas(o.nombre));
+      if (o.entrega === 'delivery') {
+        const { calle, altura, piso } = o.direccion;
+        mono('DIRECCIÓN');
+        partir(sinMarcas(calle), 34).forEach((ln) => negrita(ln)); // en letra normal entran más caracteres que en monoespaciada
+        negrita(sinMarcas(altura));
+        if (piso) negrita(sinMarcas(piso));
+      }
+      mono('PAGO', ...partir(o.pago, ANCHO), raya());
+
+      for (const { it, q } of t.lineas) {
+        const cant = `${q}x `;
+        const precio = pesos(it.precio * q);
+        const nombre = partir(it.n, ANCHO - cant.length - precio.length - 1);
+        mono(fila(cant + nombre[0], precio), ...nombre.slice(1).map((ln) => ' '.repeat(cant.length) + ln));
+      }
+      mono(raya(), fila('Subtotal', pesos(t.sub)));
+      if (t.desc1) mono(fila('Efect.+retiro 10%', '-' + pesos(t.desc1)));
+      if (o.entrega === 'delivery') mono(fila('Envío', t.envio != null ? pesos(t.envio) : 'a confirmar'));
+      mono(raya('='), fila('TOTAL', pesos(t.total)), raya('='));
+      if (o.notas) mono('ACLARACIONES', ...partir(o.notas, ANCHO));
+      mono(raya(), ' '.repeat(9) + '¡Gracias!');
+
+      // Arma el mensaje juntando las líneas monoespaciadas seguidas en un solo bloque.
+      // Las ``` van pegadas al texto para no sumar renglones vacíos (por eso ningún bloque empieza con espacios).
+      const lineas = [`Pedido ${o.numero}`];
+      let bloque = [];
+      const cerrar = () => { if (bloque.length) lineas.push('```' + bloque.join('\n') + '```'); bloque = []; };
+      for (const [tipo, texto, extra] of partes) {
+        if (tipo === 'mono') { bloque.push(texto); continue; }
+        cerrar();
+        lineas.push(FS.repeat(extra) + (tipo === 'negrita' ? `*${texto}*` : texto));
+      }
+      cerrar();
+      return { partes, mensaje: lineas.join('\n') };
+    }
+
+    // En la vista previa el encabezado se centra con CSS: los espacios de cifra solo sirven en WhatsApp.
+    function pintarComanda(partes) {
+      const caja = document.getElementById('comanda-ticket');
+      caja.replaceChildren(...partes.map(([tipo, texto, extra]) => {
+        const el = document.createElement('div');
+        el.className = tipo === 'mono' ? 'whitespace-pre' : `whitespace-pre-wrap font-sans text-[1.05em]${tipo === 'negrita' ? ' font-bold' : ''}${extra ? ' text-center' : ''}`;
+        el.textContent = texto;
+        return el;
+      }));
+    }
+
+    // ---------- ventana de la comanda ----------
+    const comanda = document.getElementById('comanda');
+    let comandaActual = null;
+    let comandaFoco = null;
+
+    function mostrarComanda(o) {
+      comandaFoco = document.activeElement;
+      comandaActual = { o, ...comandaTexto(o) };
+      pintarComanda(comandaActual.partes);
+      document.getElementById('comanda-num').textContent = o.numero;
+      document.getElementById('c-done').hidden = true;
+      document.getElementById('c-pasos').hidden = true;
+
+      comanda.hidden = false;
+      document.body.style.overflow = 'hidden';
+      document.getElementById('c-whatsapp').focus();
+    }
+
+    function closeComanda() {
+      if (comanda.hidden) return;
+      comanda.hidden = true;
+      document.body.style.overflow = sheet.hidden ? '' : 'hidden';
+      comandaFoco?.focus();
+    }
+
+    // La comanda viaja como texto ya escrito en el chat de Zomma: el cliente solo toca Enviar.
+    const pasos = document.getElementById('c-pasos');
+
+    document.getElementById('c-whatsapp').addEventListener('click', () => {
+      if (!comandaActual) return;
+      window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(comandaActual.mensaje)}`, '_blank', 'noopener');
+      pasos.innerHTML = 'Solo tocá <b>Enviar</b> en WhatsApp.';
+      pasos.hidden = false;
+      document.getElementById('c-done').hidden = false;
+    });
+    document.getElementById('c-copiar').addEventListener('click', async (e) => {
+      if (!comandaActual) return;
+      try {
+        await navigator.clipboard.writeText(comandaActual.mensaje);
+        e.currentTarget.textContent = 'Copiado';
+      } catch {
+        e.currentTarget.textContent = 'No se pudo copiar';
+      }
+    });
+    document.getElementById('c-done').addEventListener('click', () => {
+      closeComanda();
+      closeSheet(false);
+      document.getElementById('clear-cart').click();
+      form.notas.value = '';
+      contarNotas();
+      avisar('Pedido enviado. ¡Gracias!');
+    });
+    comanda.addEventListener('click', (e) => { if (e.target.closest('[data-cclose]')) closeComanda(); });
+
+    // ---------- hoja móvil ----------
+    const sheet = document.getElementById('sheet');
+    let lastFocus = null;
+    function openSheet() {
+      if (wide.matches) { panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); return; }
+      lastFocus = document.activeElement;
+      toast.classList.add('is-hidden');
+      sheet.hidden = false;
+      document.body.style.overflow = 'hidden';
+      sheet.querySelector('[data-close].grid')?.focus();
+    }
+    function closeSheet(restore = true) {
+      if (sheet.hidden) return;
+      sheet.hidden = true;
+      document.body.style.overflow = '';
+      if (restore && lastFocus) lastFocus.focus();
+    }
+    document.getElementById('cart-bar-btn').addEventListener('click', openSheet);
+    document.getElementById('header-cart').addEventListener('click', openSheet);
+    document.getElementById('toast-open').addEventListener('click', () => { toast.classList.add('is-hidden'); openSheet(); });
+    sheet.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) closeSheet(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (!comanda.hidden) { closeComanda(); return; }
+      closeSheet(); closeMenu();
+    });
+
+    // ---------- menú móvil ----------
+    const menu = document.getElementById('mobile-menu');
+    const toggle = document.getElementById('menu-toggle');
+    function closeMenu() { if (menu.hidden) return; menu.hidden = true; toggle.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; }
+    toggle.addEventListener('click', () => { menu.hidden = false; toggle.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; document.getElementById('menu-close').focus(); });
+    document.getElementById('menu-close').addEventListener('click', () => { closeMenu(); toggle.focus(); });
+    menu.querySelectorAll('.mobile-link').forEach((a) => a.addEventListener('click', closeMenu));
+
+    // ---------- horario ----------
+    function pintarEstado() {
+      const e = Zomma.estado();
+      document.querySelectorAll('.status').forEach((el) => el.classList.toggle('is-open', e.abierto));
+      document.querySelectorAll('[data-status]').forEach((el) => { el.textContent = e.largo; });
+      const aviso = document.getElementById('cart-closed');
+      aviso.classList.toggle('hidden', e.abierto);
+      aviso.textContent = e.abierto ? '' : `${e.largo}. Podés mandarnos el pedido igual y te respondemos apenas abramos.`;
+    }
+    pintarEstado();
+    setInterval(pintarEstado, 60000);
+
+    // ---------- llegar con un producto: carta/?agregar=<id> ----------
+    renderCart();
+    const params = new URLSearchParams(location.search);
+    const pedidoId = params.get('agregar');
+    if (pedidoId && Zomma.producto(pedidoId)) {
+      cambiar(pedidoId, 1);
+      const card = document.getElementById('p-' + pedidoId);
+      if (card) {
+        requestAnimationFrame(() => card.scrollIntoView({ block: 'center' }));
+        card.classList.add('flash');
+      }
+      params.delete('agregar');
+      history.replaceState(null, '', location.pathname + (params.toString() ? '?' + params : '') + location.hash);
+    }
+  </script>
+</body>
+</html>

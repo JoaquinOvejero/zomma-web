@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="es-AR" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Zomma Tapas · Tapeos, bagels y burgers en Caballito | Pedí online</title>
+  <meta name="description" content="Tablas de tapeo de 12 a 36 piezas, bagels caseros, burgers, brochettes y bruschettas. Delivery y take away en Doblas 571, Caballito. 10% off pagando en efectivo y retirando.">
+  <meta name="theme-color" content="#15120F">
+  <link rel="canonical" href="https://zomma.com.ar/">
+  <link rel="icon" href="https://zomma.com.ar/wp-content/uploads/2021/09/iconos-zomma-1-100x100.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="Zomma Tapas">
+  <meta property="og:title" content="Zomma Tapas · Ponele la tapa a tu juntada">
+  <meta property="og:description" content="Tapeos para compartir, bagels caseros y burgers. Delivery y take away en Caballito.">
+  <meta property="og:url" content="https://zomma.com.ar/">
+  <meta property="og:image" content="https://zomma.com.ar/wp-content/uploads/2021/11/Ponele-la-Tapa.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Zomma Tapas",
+    "url": "https://zomma.com.ar/",
+    "image": "https://zomma.com.ar/wp-content/uploads/2021/11/Ponele-la-Tapa.png",
+    "logo": "https://zomma.com.ar/wp-content/uploads/2020/10/logo.png",
+    "telephone": "+54 11 4921-3662",
+    "servesCuisine": ["Tapas", "Bagels", "Hamburguesas"],
+    "hasMenu": "https://zomma.com.ar/carta/",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Doblas 571",
+      "addressLocality": "Caballito",
+      "addressRegion": "Ciudad Autónoma de Buenos Aires",
+      "addressCountry": "AR"
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday"], "opens": "12:00", "closes": "23:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday", "Saturday"], "opens": "12:00", "closes": "23:30" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "19:00", "closes": "23:30" }
+    ],
+    "sameAs": ["https://www.instagram.com/zommatapas/", "https://www.facebook.com/Zommatapas"]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Instrument+Serif:ital@1&family=Anton&family=Bagel+Fat+One&display=swap" rel="stylesheet">
+
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: { DEFAULT: '#15120F', 800: '#1E1915', 700: '#2A231D', 950: '#0E0C0A' },
+            crema: '#F4ECDF',
+            papel: '#FBF7F0',
+            pimenton: { DEFAULT: '#B23A1A', 600: '#982F13', 300: '#E8774F' },
+            azafran: '#E9A23B',
+            oliva: '#4F5C27',
+            humo: '#6B6259',
+            arena: '#BDB2A3',
+          },
+          fontFamily: {
+            display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style type="text/tailwindcss">
+    @layer components {
+      .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-semibold transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2; }
+      .btn-primary { @apply btn bg-pimenton text-white hover:bg-pimenton-600 shadow-[0_10px_30px_-10px_rgba(178,58,26,.7)] hover:-translate-y-0.5 focus-visible:outline-azafran; }
+      .btn-ghost-dark { @apply btn text-crema ring-1 ring-inset ring-crema/30 hover:bg-crema/10 hover:ring-crema/60 focus-visible:outline-azafran; }
+      .btn-ghost-light { @apply btn text-ink ring-1 ring-inset ring-ink/20 hover:bg-ink hover:text-crema focus-visible:outline-pimenton; }
+      .eyebrow { @apply text-[13px] font-semibold uppercase tracking-[0.22em]; }
+      .h2 { @apply font-display font-extrabold tracking-tight text-[2.4rem] leading-[1] sm:text-5xl lg:text-6xl; }
+    }
+  </style>
+  <style>
+    body { font-family: 'DM Sans', system-ui, sans-serif; font-size: 17px; -webkit-font-smoothing: antialiased; }
+    section[id] { scroll-margin-top: 72px; }
+    .grain { position: relative; isolation: isolate; }
+    .grain::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .07;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); }
+    .js .reveal.is-visible { opacity: 1; transform: none; }
+    .js .hero-in { animation: heroIn .9s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0ms); }
+    @keyframes heroIn { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+    .ticker { animation: ticker 48s linear infinite; }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+    .panel-in { animation: panelIn .45s cubic-bezier(.2,.7,.2,1); }
+    @keyframes panelIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .menu-in { animation: menuIn .3s ease-out; }
+    @keyframes menuIn { from { opacity: 0; } to { opacity: 1; } }
+    .no-scrollbar { scrollbar-width: none; } .no-scrollbar::-webkit-scrollbar { display: none; }
+    #site-header.is-scrolled { background: rgba(21,18,15,.82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 1px 0 rgba(244,236,223,.08); }
+    .nav-link[aria-current="true"] { color: #F4ECDF; }
+    .nav-link[aria-current="true"]::after { transform: scaleX(1); }
+    .nav-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: #E8774F; transform: scaleX(0); transform-origin: left; transition: transform .3s; }
+    #mobile-menu[hidden] { display: none !important; }
+    #mobile-bar { transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+    #mobile-bar.is-hidden { transform: translateY(110%); }
+    .status-dot { width: .55rem; height: .55rem; border-radius: 999px; background: #8C8276; flex: none; }
+    .is-open .status-dot { background: #5FD38A; box-shadow: 0 0 0 4px rgba(95,211,138,.18); }
+    tr.is-today td { color: #F4ECDF; }
+    tr.is-today td:first-child::before { content: "Hoy · "; color: #E8774F; font-weight: 700; }
+    /* ---------- Lollapalooza ---------- */
+    .lolla { background: #1A0B33; }
+    .lolla__veil { background: linear-gradient(100deg, rgba(26,11,51,.97) 0%, rgba(26,11,51,.9) 42%, rgba(91,20,120,.6) 68%, rgba(255,46,147,.38) 100%), radial-gradient(55% 45% at 88% 12%, rgba(255,226,52,.28), transparent 70%); }
+    @media (max-width: 1023px) { .lolla__veil { background: linear-gradient(180deg, rgba(26,11,51,.93) 0%, rgba(26,11,51,.86) 55%, rgba(91,20,120,.8) 100%); } }
+    .lolla__spark { position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s); fill: var(--c); pointer-events: none; animation: twinkle 2.6s ease-in-out var(--d, 0s) infinite alternate; }
+    @keyframes twinkle { from { transform: scale(.7) rotate(0deg); opacity: .55; } to { transform: scale(1.1) rotate(25deg); opacity: 1; } }
+    .lolla__five { font-family: 'Bagel Fat One', 'Bricolage Grotesque', sans-serif; font-size: clamp(5.25rem, 14vw, 9.5rem); line-height: .8; color: #FFE234; text-shadow: .06em .06em 0 #FF2E93; }
+    .lolla__word { display: inline-flex; font-family: 'Bagel Fat One', 'Bricolage Grotesque', sans-serif; font-size: clamp(2.25rem, 9vw, 3.4rem); line-height: 1; }
+    @media (min-width: 1280px) { .lolla__word { font-size: 4.25rem; } }
+    .lolla__word span { display: inline-block; transform: rotate(-3deg); }
+    .lolla__word span:nth-child(even) { transform: rotate(4deg) translateY(-.06em); }
+    .lolla__word span:nth-child(6n+1) { color: #FF2E93; } .lolla__word span:nth-child(6n+2) { color: #FFE234; } .lolla__word span:nth-child(6n+3) { color: #22D3EE; }
+    .lolla__word span:nth-child(6n+4) { color: #A3E635; } .lolla__word span:nth-child(6n+5) { color: #FF7A1A; } .lolla__word span:nth-child(6n+6) { color: #C084FC; }
+    .lolla__lineup { font-family: 'Anton', 'Bricolage Grotesque', sans-serif; text-transform: uppercase; }
+    .lolla__kicker { font-family: 'DM Sans', sans-serif; font-size: .8rem; font-weight: 700; letter-spacing: .22em; color: rgba(244,236,223,.8); }
+    .lolla__head { font-size: clamp(2.75rem, 8.5vw, 5.75rem); line-height: .9; color: #FFE234; letter-spacing: .01em; }
+    .lolla__note { font-family: 'Instrument Serif', serif; font-style: italic; text-transform: none; font-size: 1.4rem; line-height: 1.2; margin-top: .25rem; }
+    .lolla__row { font-size: clamp(1.3rem, 3.4vw, 2.1rem); line-height: 1.15; margin-top: .4rem; letter-spacing: .01em; }
+    .lolla__row--sm { font-size: clamp(1.05rem, 2.5vw, 1.45rem); }
+    .lolla__row i { font-style: normal; color: #FF2E93; margin: 0 .4em; }
+    .lolla__pass { position: relative; width: min(19rem, 82%); margin: 0 auto; padding-top: 8rem; transform-origin: 50% 0; animation: sway 5s ease-in-out infinite alternate; }
+    @keyframes sway { from { transform: rotate(3deg); } to { transform: rotate(-2.5deg); } }
+    .lolla__lanyard { position: absolute; left: 50%; top: -4rem; width: 28px; height: 13rem; margin-left: -14px; border-radius: 4px; background: repeating-linear-gradient(180deg, #FF2E93 0 20px, #8B5CF6 20px 40px); }
+    .lolla__card { position: relative; background: #fff; color: #15120F; border-radius: 18px; padding: 14px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.75); }
+    .lolla__slot { width: 64px; height: 12px; margin: 2px auto 12px; border-radius: 999px; background: #1A0B33; }
+    .lolla__band { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; padding: 10px 14px; border-radius: 10px; background: #D61F7C; color: #fff; font-family: 'Anton', sans-serif; text-transform: uppercase; }
+    .lolla__band-big { font-size: 1.85rem; line-height: 1; letter-spacing: .01em; }
+    .lolla__band-small { font-size: .95rem; letter-spacing: .14em; }
+    .lolla__photo { display: block; width: 100%; aspect-ratio: 4 / 3; margin-top: 12px; object-fit: cover; border-radius: 10px; background: #15120F; }
+    .lolla__foot { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+    .lolla__eds { font-family: 'Anton', sans-serif; text-transform: uppercase; font-size: 1.15rem; letter-spacing: .02em; }
+    .lolla__barcode { height: 26px; margin-top: 10px; border-radius: 2px; background: repeating-linear-gradient(90deg, #15120F 0 2px, transparent 2px 4px, #15120F 4px 7px, transparent 7px 9px, #15120F 9px 10px, transparent 10px 13px); }
+    .lolla__bands { position: relative; z-index: 2; width: min(21rem, 94%); margin: -1.75rem auto 0; }
+    .lolla__bands span { position: relative; display: block; height: 34px; margin-top: -4px; padding: 0 14px 0 46px; overflow: hidden; white-space: nowrap; border-radius: 8px; background-color: var(--c); background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.14) 0 1px, transparent 1px 3px); color: var(--t, #fff); font: .85rem/34px 'Anton', sans-serif; letter-spacing: .16em; text-transform: uppercase; transform: rotate(var(--r)); box-shadow: 0 10px 18px -10px rgba(0,0,0,.7); }
+    .lolla__bands span::before { content: ""; position: absolute; left: 10px; top: 7px; width: 24px; height: 20px; border-radius: 4px; background: linear-gradient(#f3f4f6, #9ca3af); box-shadow: inset 0 0 0 2px rgba(0,0,0,.12); }
+    /* ---------- reseñas ---------- */
+    /* Cada tarjeta entra con el reveal, después flota desfasada de las otras y las estrellas se encienden una por una */
+    .resena-card { transform: rotate(var(--r, 0deg)); animation: floaty 5.5s ease-in-out var(--f, 0s) infinite; transition: box-shadow .3s ease; }
+    .resena-card:hover { animation-play-state: paused; box-shadow: 0 28px 50px -24px rgba(70,35,10,.55); }
+    @keyframes floaty { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-8px) rotate(calc(var(--r, 0deg) * -1)); } }
+    .js .resena .estrella { transform: scale(0); }
+    .js .resena.is-visible .estrella { animation: estrella .45s cubic-bezier(.3,1.7,.5,1) forwards; animation-delay: calc(var(--d, 0ms) + 450ms + var(--s) * 90ms); }
+    @keyframes estrella { to { transform: scale(1); } }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .js .reveal { opacity: 1; transform: none; }
+      .ticker { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-ink text-ink">
+  <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-crema focus:px-5 focus:py-3 focus:font-semibold">Saltar al contenido</a>
+
+  <!-- HEADER -->
+  <header id="site-header" class="fixed inset-x-0 top-0 z-50 transition-colors duration-300">
+    <div class="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
+      <a href="#inicio" class="shrink-0" aria-label="Zomma Tapas, volver al inicio">
+        <img src="https://zomma.com.ar/wp-content/uploads/2020/10/logo.png" alt="Zomma Tapas" width="500" height="142" class="h-9 w-auto sm:h-10">
+      </a>
+      <nav aria-label="Principal" class="hidden lg:block">
+        <ul class="flex items-center gap-8 text-[15px] font-medium text-arena">
+          <li><a class="nav-link relative transition hover:text-crema" href="#tapeos">Tapeos</a></li>
+          <li><a class="nav-link relative transition hover:text-crema" href="carta/">Carta</a></li>
+          <li><a class="nav-link relative transition hover:text-crema" href="#beneficios">Beneficios</a></li>
+          <li><a class="nav-link relative transition hover:text-crema" href="#contacto">Dónde estamos</a></li>
+        </ul>
+      </nav>
+      <div class="flex items-center gap-3">
+        <p class="status hidden items-center gap-2 text-sm text-arena xl:flex"><span class="status-dot"></span><span data-status-short>Horarios</span></p>
+        <a href="carta/" data-cart-cta class="btn-primary hidden !px-5 !py-2.5 sm:inline-flex">Pedí online <i data-lucide="shopping-bag" class="h-4 w-4"></i></a>
+        <button id="menu-toggle" type="button" class="grid h-11 w-11 place-items-center rounded-full text-crema ring-1 ring-inset ring-crema/25 transition hover:bg-crema/10 lg:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
+          <i data-lucide="menu" class="h-5 w-5"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <div id="mobile-menu" class="menu-in fixed inset-0 z-[60] flex flex-col bg-ink text-crema grain lg:hidden" hidden role="dialog" aria-modal="true" aria-label="Menú">
+    <div class="flex h-[72px] items-center justify-between px-5 sm:px-8">
+      <img src="https://zomma.com.ar/wp-content/uploads/2020/10/logo.png" alt="Zomma Tapas" width="500" height="142" class="h-9 w-auto">
+      <button id="menu-close" type="button" class="grid h-11 w-11 place-items-center rounded-full ring-1 ring-inset ring-crema/25" aria-label="Cerrar menú">
+        <i data-lucide="x" class="h-5 w-5"></i>
+      </button>
+    </div>
+    <nav aria-label="Menú móvil" class="flex-1 overflow-y-auto px-5 pt-6 sm:px-8">
+      <ul class="space-y-1 font-display text-4xl font-bold tracking-tight">
+        <li><a class="mobile-link flex items-center justify-between border-b border-crema/10 py-4" href="#tapeos">Tapeos <i data-lucide="arrow-right" class="h-6 w-6 text-pimenton-300"></i></a></li>
+        <li><a class="mobile-link flex items-center justify-between border-b border-crema/10 py-4" href="carta/">Carta <i data-lucide="arrow-right" class="h-6 w-6 text-pimenton-300"></i></a></li>
+        <li><a class="mobile-link flex items-center justify-between border-b border-crema/10 py-4" href="#beneficios">Beneficios <i data-lucide="arrow-right" class="h-6 w-6 text-pimenton-300"></i></a></li>
+        <li><a class="mobile-link flex items-center justify-between border-b border-crema/10 py-4" href="#contacto">Dónde estamos <i data-lucide="arrow-right" class="h-6 w-6 text-pimenton-300"></i></a></li>
+      </ul>
+      <div class="mt-8 space-y-3 pb-10">
+        <a href="carta/" data-cart-cta class="btn-primary w-full">Pedí online <i data-lucide="shopping-bag" class="h-4 w-4"></i></a>
+        <a href="https://wa.me/5491162879400?text=%C2%A1Hola%20Zomma!%20Quiero%20hacer%20un%20pedido." target="_blank" rel="noopener" class="btn-ghost-dark w-full">WhatsApp 11 6287 9400</a>
+        <p class="status flex items-center justify-center gap-2 pt-2 text-sm text-arena"><span class="status-dot"></span><span data-status-long>Consultá nuestros horarios</span></p>
+      </div>
+    </nav>
+  </div>
+
+  <main id="contenido">
+    <!-- HERO -->
+    <section id="inicio" class="grain overflow-hidden bg-ink text-crema">
+      <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 pt-28 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:pb-24 lg:pt-36">
+        <div class="lg:col-span-6">
+          <p class="eyebrow hero-in text-azafran">· Tapas para compartir<span class="hidden sm:inline"> · Caballito</span> ·</p>
+          <h1 class="hero-in mt-5 font-display text-[3rem] font-extrabold leading-[0.95] tracking-tight sm:text-7xl xl:text-[5.6rem]" style="--d:80ms">
+            Ponele la <span class="font-serif font-normal italic text-pimenton-300">tapa</span> a&nbsp;tu juntada.
+          </h1>
+          <p class="hero-in mt-6 text-lg sm:text-xl" style="--d:160ms">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Zomma%20Tapas%20Doblas%20571%20Caballito" target="_blank" rel="noopener" class="group inline-flex items-center gap-2 text-arena transition hover:text-crema">
+              <i data-lucide="map-pin" class="h-5 w-5 text-pimenton-300"></i><span class="underline decoration-arena/0 underline-offset-4 transition group-hover:decoration-crema/50">Doblas&nbsp;571, Caballito</span>
+            </a>
+          </p>
+          <div class="hero-in mt-8 flex flex-wrap gap-3" style="--d:240ms">
+            <a href="carta/" data-cart-cta class="btn-primary">Pedí online <i data-lucide="shopping-bag" class="h-4 w-4"></i></a>
+            <a href="carta/" class="btn-ghost-dark">Ver la carta</a>
+          </div>
+          <dl class="hero-in mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-crema/10 pt-6" style="--d:320ms">
+            <div class="flex flex-col-reverse">
+              <dt class="mt-1 text-sm leading-snug text-arena">off en efectivo + take away</dt>
+              <dd class="whitespace-nowrap font-display text-[1.6rem] font-bold sm:text-4xl">10%</dd>
+            </div>
+            <div class="flex flex-col-reverse">
+              <dt class="mt-1 text-sm leading-snug text-arena">demora estimada de delivery</dt>
+              <dd class="whitespace-nowrap font-display text-[1.6rem] font-bold sm:text-4xl">45–60′</dd>
+            </div>
+            <div class="flex flex-col-reverse">
+              <dt class="mt-1 text-sm leading-snug text-arena">de compra en la tienda online</dt>
+              <dd class="whitespace-nowrap font-display text-[1.6rem] font-bold sm:text-4xl">Sin mín.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-in lg:col-span-6" style="--d:200ms">
+          <div class="relative">
+            <div class="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-30px_rgba(0,0,0,.8)] ring-1 ring-crema/10 lg:aspect-[5/4]">
+              <img src="https://zomma.com.ar/wp-content/uploads/2021/11/Ponele-la-Tapa.png" alt="Tabla Ponele la Tapa vista desde arriba: bruschettas de salmón ahumado y jamón crudo, brochettes caprese, tartines y mini árabes sobre madera" width="992" height="676" fetchpriority="high" class="h-full w-full object-cover">
+              <div class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/60 to-transparent"></div>
+            </div>
+            <div class="absolute -bottom-6 left-4 -rotate-[5deg] rounded-2xl bg-crema px-5 py-4 text-ink shadow-2xl sm:-left-6 sm:bottom-10">
+              <p class="font-display text-5xl font-extrabold leading-none">36</p>
+              <p class="mt-1 text-sm font-medium leading-snug">piezas + chambotta<br>en <span class="font-serif text-base italic">Ponele la Tapa</span></p>
+            </div>
+          </div>
+          <!-- Logos de Wikimedia Commons; antes de publicar conviene bajarlos a assets/ -->
+          <div class="mt-12 flex justify-end sm:mt-7">
+            <div class="flex items-center gap-2.5">
+            <a href="https://rappi.app.link/qOO3XBPEp6" target="_blank" rel="noopener" aria-label="Pedí Zomma en Rappi" class="grid h-10 place-items-center rounded-full bg-white px-5 shadow-[0_10px_28px_-10px_rgba(255,68,31,.6)] ring-1 ring-white/60 transition hover:-translate-y-0.5 hover:shadow-[0_14px_32px_-10px_rgba(255,68,31,.8)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azafran">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/0/06/Rappi_logo.svg" alt="Rappi" width="100" height="42" class="h-6 w-auto saturate-150">
+            </a>
+            <a href="https://www.pedidosya.com.ar/restaurantes/buenos-aires/zomma-tapas---caballito-menu" target="_blank" rel="noopener" aria-label="Pedí Zomma en PedidosYa" class="grid h-10 place-items-center rounded-full bg-white px-5 shadow-[0_10px_28px_-10px_rgba(250,0,80,.55)] ring-1 ring-white/60 transition hover:-translate-y-0.5 hover:shadow-[0_14px_32px_-10px_rgba(250,0,80,.75)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azafran">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/6/60/PedidosYa_logo.svg" alt="PedidosYa" width="300" height="68" class="h-[18px] w-auto saturate-150">
+            </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TICKER -->
+    <div class="overflow-hidden bg-pimenton py-4 text-crema" aria-hidden="true">
+      <div class="ticker flex w-max gap-8 whitespace-nowrap font-display text-lg font-bold uppercase tracking-wide sm:text-xl">
+        <span>Bruschetta de salmón ahumado</span><span class="text-azafran">✦</span>
+        <span>Brochette caprese</span><span class="text-azafran">✦</span>
+        <span>Trufa de queso azul y nuez</span><span class="text-azafran">✦</span>
+        <span>Bagel de pastrami</span><span class="text-azafran">✦</span>
+        <span>Mini tortillitas de papa</span><span class="text-azafran">✦</span>
+        <span>Atún a la gallega en masa filo</span><span class="text-azafran">✦</span>
+        <span>Pulled pork</span><span class="text-azafran">✦</span>
+        <span>Cheesecake de maracuyá</span><span class="text-azafran">✦</span>
+        <span>Bruschetta de salmón ahumado</span><span class="text-azafran">✦</span>
+        <span>Brochette caprese</span><span class="text-azafran">✦</span>
+        <span>Trufa de queso azul y nuez</span><span class="text-azafran">✦</span>
+        <span>Bagel de pastrami</span><span class="text-azafran">✦</span>
+        <span>Mini tortillitas de papa</span><span class="text-azafran">✦</span>
+        <span>Atún a la gallega en masa filo</span><span class="text-azafran">✦</span>
+        <span>Pulled pork</span><span class="text-azafran">✦</span>
+        <span>Cheesecake de maracuyá</span><span class="text-azafran">✦</span>
+      </div>
+    </div>
+
+    <!-- TAPEOS -->
+    <section id="tapeos" class="bg-crema py-20 lg:py-28">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <header class="mx-auto max-w-2xl text-center">
+          <p class="eyebrow reveal text-pimenton">· Para compartir ·</p>
+          <h2 class="h2 reveal mt-4" style="--d:80ms">Nuestros tapeos</h2>
+          <p class="reveal mt-5 text-lg text-humo" style="--d:160ms">Tablas surtidas con lo mejor de la carta: brochettes, bruschettas y pinxos listos para picar entre amigos.</p>
+        </header>
+
+        <div class="mt-14 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+          <article class="reveal group flex flex-col overflow-hidden rounded-3xl bg-papel shadow-[0_24px_48px_-28px_rgba(70,35,10,.45)] ring-1 ring-ink/5 transition duration-300 hover:-translate-y-1">
+            <div class="relative aspect-[4/3] overflow-hidden bg-ink">
+              <img src="https://zomma.com.ar/wp-content/uploads/2021/11/197268-1533912393.png" alt="Tapeo Zomma: brochettes caprese, mini árabes, bruschettas de salmón y jamón crudo, atún en masa filo" width="992" height="676" loading="lazy" class="h-full w-full object-cover transition duration-700 group-hover:scale-105">
+              <span class="absolute left-4 top-4 rounded-full bg-ink/85 px-3 py-1 text-sm text-crema backdrop-blur"><b class="font-display text-lg">15</b> piezas</span>
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <h3 class="font-display text-2xl font-bold">Tapeo Zomma</h3>
+              <p class="mt-1 text-[15px] text-humo">Un recorrido por la carta en 15 bocados.</p>
+              <ul class="mt-5 space-y-1.5 text-[15px]">
+                <li class="flex gap-3"><span class="w-4 font-bold tabular-nums text-pimenton">3</span>Brochettes caprese</li>
+                <li class="flex gap-3"><span class="w-4 font-bold tabular-nums text-pimenton">2</span>Mini árabes</li>
+                <li class="flex gap-3"><span class="w-4 font-bold tabular-nums text-pimenton">2</span>Bruschettas de salmón ahumado</li>
+                <li class="flex gap-3"><span class="w-4 font-bold tabular-nums text-pimenton">2</span>Bruschettas de jamón crudo</li>
+                <li class="flex gap-3"><span class="w-4 font-bold tabular-nums text-pimenton">2</span>Atún a la gallega en masa filo</li>
+                <li class="flex gap-3"><span class="w-4 font-bold tabular-nums text-pimenton">2</span>Pinxos de choclo y cheddar</li>
+                <li class="flex gap-3"><span class="w-4 font-bold tabular-nums text-pimenton">2</span>Trufas de queso azul y nuez</li>
+              </ul>
+              <a href="carta/?agregar=tapeo-zomma" class="mt-auto inline-flex items-center gap-2 pt-6 font-semibold text-pimenton hover:gap-3 transition-all">Sumar al pedido <i data-lucide="plus" class="h-4 w-4"></i></a>
+            </div>
+          </article>
+
+          <article class="reveal group flex flex-col overflow-hidden rounded-3xl bg-papel shadow-[0_24px_48px_-28px_rgba(70,35,10,.45)] ring-1 ring-ink/5 transition duration-300 hover:-translate-y-1" style="--d:90ms">
+            <div class="relative aspect-[4/3] overflow-hidden bg-ink">
+              <img src="https://zomma.com.ar/wp-content/uploads/2021/11/D%C2%B4la-Ostia.png" alt="Tapeo D’la Ostia: bruschettas de salmón ahumado, tortillitas de papa, brochettes Caesar y caprese" width="992" height="676" loading="lazy" class="h-full w-full object-cover transition duration-700 group-hover:scale-105">
+              <span class="absolute left-4 top-4 rounded-full bg-ink/85 px-3 py-1 text-sm text-crema backdrop-blur"><b class="font-display text-lg">20</b> piezas</span>
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <h3 class="font-display text-2xl font-bold">Tapeo D’la Ostia</h3>
+              <p class="mt-1 text-[15px] text-humo">Más variedad, con tortillitas y bruschettas.</p>
+              <ul class="mt-5 space-y-1.5 text-[15px]">
+                <li class="flex gap-3"><span class="w-4 font-bold tabular-nums text-pimenton">4</span>Bruschettas de salmón ahumado</li>
+                <li class="flex gap-3"><span class="w-4 font-bold tabular-nums text-pimenton">4</span>Mini tortillitas de papa, cebolla y panceta</li>
+                <li class="flex gap-3"><span class="w-4 font-bold tabular-nums text-pimenton">2</span>Brochettes caprese</li>
+                <li class="flex gap-3"><span class="w-4 font-bold tabular-nums text-pimenton">2</span>Brochettes Caesar</li>
+                <li class="flex gap-3"><span class="w-4 font-bold tabular-nums text-pimenton">2</span>Bruschettas de jamón crudo</li>
+                <li class="flex gap-3"><span class="w-4 font-bold tabular-nums text-pimenton">2</span>Bruschettas de espárrago y huevo</li>
+                <li class="flex gap-3"><span class="w-4 font-bold tabular-nums text-pimenton">2</span>Trufas de queso azul y nuez</li>
+                <li class="flex gap-3"><span class="w-4 font-bold tabular-nums text-pimenton">2</span>Tartines de crema de cuatro quesos</li>
+              </ul>
+              <a href="carta/?agregar=tapeo-dla-ostia" class="mt-auto inline-flex items-center gap-2 pt-6 font-semibold text-pimenton hover:gap-3 transition-all">Sumar al pedido <i data-lucide="plus" class="h-4 w-4"></i></a>
+            </div>
+          </article>
+
+          <article class="reveal group relative flex flex-col overflow-hidden rounded-3xl bg-ink text-crema shadow-[0_24px_48px_-28px_rgba(70,35,10,.6)] transition duration-300 hover:-translate-y-1" style="--d:180ms">
+            <div class="relative aspect-[4/3] overflow-hidden">
+              <img src="https://pedidos.masdelivery.com/panel/images/dishes/1783/462406/big.jpg?v=1" alt="Tabla Ponele la Tapa con 36 piezas surtidas" width="360" height="320" loading="lazy" class="h-full w-full object-cover transition duration-700 group-hover:scale-105">
+              <span class="absolute left-4 top-4 rounded-full bg-pimenton px-3 py-1 text-sm text-white"><b class="font-display text-lg">36</b> piezas + chambotta</span>
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <p class="eyebrow text-azafran">La más grande</p>
+              <h3 class="mt-2 font-display text-2xl font-bold">Ponele la Tapa</h3>
+              <p class="mt-1 text-[15px] text-arena">12 variedades, 3 piezas de cada una, y una chambotta para compartir.</p>
+              <p class="mt-5 text-[15px] leading-relaxed text-crema/90">Brochettes caprese · bruschettas de salmón ahumado, de jamón crudo y de espárrago y huevo · trufas de queso azul · tortillitas de papa y cebolla · mini árabes de pollo · tartines de cuatro quesos · choclo y cheddar · cantimpalo y fontina · bondiola y manzana · salchichitas envueltas.</p>
+              <a href="carta/?agregar=ponele-la-tapa" class="mt-auto inline-flex items-center gap-2 pt-6 font-semibold text-pimenton-300 hover:gap-3 transition-all">Sumar al pedido <i data-lucide="plus" class="h-4 w-4"></i></a>
+            </div>
+          </article>
+
+          <article class="reveal group flex flex-col overflow-hidden rounded-3xl bg-papel shadow-[0_24px_48px_-28px_rgba(70,35,10,.45)] ring-1 ring-ink/5 transition duration-300 hover:-translate-y-1" style="--d:270ms">
+            <div class="relative aspect-[4/3] overflow-hidden bg-ink">
+              <img src="https://pedidos.masdelivery.com/panel/images/dishes/1783/537301/big.jpg?v=1" alt="Tapeo Veggie: brochettes caprese, tartines y bruschettas de camembert" width="360" height="320" loading="lazy" class="h-full w-full object-cover transition duration-700 group-hover:scale-105">
+              <span class="absolute left-4 top-4 rounded-full bg-ink/85 px-3 py-1 text-sm text-crema backdrop-blur"><b class="font-display text-lg">12</b> piezas + chambotta</span>
+              <span class="absolute right-4 top-4 inline-flex items-center gap-1 rounded-full bg-oliva px-3 py-1 text-sm font-semibold text-white"><i data-lucide="leaf" class="h-3.5 w-3.5"></i>Veggie</span>
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <h3 class="font-display text-2xl font-bold">Tapeo Veggie</h3>
+              <p class="mt-1 text-[15px] text-humo">Todo sin carne, con chambotta siciliana.</p>
+              <ul class="mt-5 space-y-1.5 text-[15px]">
+                <li class="flex gap-3"><span class="w-4 font-bold tabular-nums text-pimenton">2</span>Brochettes caprese</li>
+                <li class="flex gap-3"><span class="w-4 font-bold tabular-nums text-pimenton">2</span>Tartines de crema de espinaca</li>
+                <li class="flex gap-3"><span class="w-4 font-bold tabular-nums text-pimenton">2</span>Tartines de cuatro quesos</li>
+                <li class="flex gap-3"><span class="w-4 font-bold tabular-nums text-pimenton">2</span>Choclo y cheddar</li>
+                <li class="flex gap-3"><span class="w-4 font-bold tabular-nums text-pimenton">2</span>Bruschettas de camembert</li>
+                <li class="flex gap-3"><span class="w-4 font-bold tabular-nums text-pimenton">2</span>Trufas de queso azul</li>
+                <li class="flex gap-3"><span class="w-4 font-bold tabular-nums text-pimenton">1</span>Chambotta</li>
+              </ul>
+              <a href="carta/?agregar=tapeo-veggie" class="mt-auto inline-flex items-center gap-2 pt-6 font-semibold text-pimenton hover:gap-3 transition-all">Sumar al pedido <i data-lucide="plus" class="h-4 w-4"></i></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BANDA BURGERS & BAGELS -->
+    <section aria-labelledby="banda-titulo" class="relative overflow-hidden bg-ink text-crema">
+      <img src="https://zomma.com.ar/wp-content/uploads/2022/01/WhatsApp-Image-2022-01-28-at-16.06.14-2.jpeg" alt="Burger, bagel de pastrami, ensalada y aros de cebolla de Zomma" width="1600" height="564" loading="lazy" class="absolute inset-0 h-full w-full object-cover object-[30%_50%] opacity-90 lg:object-left">
+      <div class="absolute inset-0 bg-ink/70 lg:bg-transparent lg:bg-gradient-to-l lg:from-ink lg:via-ink/85 lg:to-transparent"></div>
+      <div class="relative mx-auto flex min-h-[360px] max-w-7xl items-center px-5 py-16 sm:px-8 lg:min-h-[460px]">
+        <div class="lg:ml-auto lg:w-[46%]">
+        <p class="eyebrow reveal text-azafran">· No todo es tapa ·</p>
+        <h2 id="banda-titulo" class="h2 reveal mt-4 max-w-xl" style="--d:80ms">Bagels caseros, burgers y&nbsp;<span class="font-serif font-normal italic text-pimenton-300">algo&nbsp;más</span>.</h2>
+        <p class="reveal mt-5 max-w-md text-lg text-arena" style="--d:160ms">Pastrami, salmón ahumado, lomito ahumado o brie: el bagel lo hacemos nosotros.</p>
+        <div class="reveal mt-8" style="--d:240ms">
+          <a href="#carta" data-goto-cat="burgers" class="btn-ghost-dark">Ver burgers &amp; bagels <i data-lucide="arrow-down" class="h-4 w-4"></i></a>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARTA -->
+    <section id="carta" class="bg-papel py-20 lg:py-28">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <header class="mx-auto max-w-2xl text-center">
+          <p class="eyebrow reveal text-pimenton">· La carta ·</p>
+          <h2 class="h2 reveal mt-4" style="--d:80ms">Para picar, para&nbsp;compartir</h2>
+          <p class="reveal mt-5 text-lg text-humo" style="--d:160ms">Elegí una categoría y tocá “Sumar” para armar tu pedido. Lo mandás por WhatsApp desde la carta online.</p>
+        </header>
+
+        <div class="sticky top-[72px] z-20 -mx-5 mt-12 bg-papel/90 px-5 py-3 backdrop-blur sm:-mx-8 sm:px-8">
+          <div id="carta-tabs" role="tablist" aria-label="Categorías de la carta" class="no-scrollbar flex gap-2 overflow-x-auto [mask-image:linear-gradient(to_right,#000_calc(100%-32px),transparent)] xl:flex-wrap xl:justify-center xl:[mask-image:none]"></div>
+        </div>
+
+        <div id="carta-panel" role="tabpanel" tabindex="0" class="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3"></div>
+
+        <div class="mt-12 flex flex-col items-center gap-4 rounded-3xl bg-crema px-6 py-8 text-center sm:flex-row sm:justify-between sm:text-left">
+          <div>
+            <p class="font-display text-2xl font-bold">¿Ya sabés qué vas a pedir?</p>
+            <p class="mt-1 text-humo">Sumá lo que quieras, elegí retiro o delivery y mandalo por WhatsApp en un minuto.</p>
+          </div>
+          <a href="carta/" data-cart-cta class="btn-primary shrink-0">Armá tu pedido <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOLLAPALOOZA -->
+    <section id="lollapalooza" aria-labelledby="lolla-titulo" class="lolla relative isolate overflow-hidden pb-14 pt-24 text-crema lg:pt-32">
+      <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Lollapalooza_Argentina_2015.jpg/1920px-Lollapalooza_Argentina_2015.jpg" alt="" width="1920" height="1345" loading="lazy" class="absolute inset-0 -z-20 h-full w-full object-cover object-[62%_35%]">
+      <div class="lolla__veil absolute inset-0 -z-10" aria-hidden="true"></div>
+      <svg class="lolla__spark" style="--x:88%;--y:9%;--s:46px;--c:#FFE234;--d:0s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg>
+      <svg class="lolla__spark" style="--x:52%;--y:5%;--s:22px;--c:#22D3EE;--d:1.2s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg>
+      <svg class="lolla__spark" style="--x:95%;--y:58%;--s:28px;--c:#FF2E93;--d:.6s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg>
+      <svg class="lolla__spark" style="--x:4%;--y:92%;--s:30px;--c:#A3E635;--d:1.8s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg>
+
+      <div class="mx-auto grid max-w-7xl items-center gap-20 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10">
+        <div class="lg:col-span-7">
+          <p class="reveal inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold ring-1 ring-white/20 backdrop-blur"><span class="h-2 w-2 rounded-full bg-[#A3E635]"></span>De Caballito al festival</p>
+          <h2 id="lolla-titulo" class="reveal mt-6 flex items-center gap-3 sm:gap-5" style="--d:80ms" aria-label="5 Lollapaloozas seguidos">
+            <span class="lolla__five" aria-hidden="true">5</span>
+            <span class="flex flex-col gap-1" aria-hidden="true">
+              <span class="lolla__word"><span>L</span><span>o</span><span>l</span><span>l</span><span>a</span><span>p</span><span>a</span><span>l</span><span>o</span><span>o</span><span>z</span><span>a</span><span>s</span></span>
+              <span class="font-display text-[1.7rem] font-extrabold leading-none tracking-tight sm:text-4xl lg:text-5xl">seguidos</span>
+            </span>
+          </h2>
+
+          <div class="lolla__lineup reveal mt-10" style="--d:160ms">
+            <p class="lolla__kicker">Headliner</p>
+            <p class="lolla__head">Chicken fingers</p>
+            <p class="lolla__note">Los mejores, con salsa alioli</p>
+            <p class="lolla__kicker mt-7">Y en Doblas 571 también tocan</p>
+            <p class="lolla__row text-white">Doble cheese burger<i aria-hidden="true">★</i>Bagel de pastrami<i aria-hidden="true">★</i>Pulled pork</p>
+            <p class="lolla__row lolla__row--sm text-[#22D3EE]">Bruschettas<i aria-hidden="true">★</i>Brochettes<i aria-hidden="true">★</i>Pinxos<i aria-hidden="true">★</i>Tapeos para compartir</p>
+          </div>
+
+          <p class="reveal mt-9 max-w-xl text-lg leading-relaxed sm:text-xl" style="--d:240ms">Cinco ediciones al hilo cocinando en Lollapalooza, con los mejores chicken fingers. Y los podés pedir a tu casa o retirar por Doblas&nbsp;571.</p>
+          <div class="reveal mt-8 flex flex-wrap gap-3" style="--d:300ms">
+            <a href="carta/?agregar=chicken-fingers" class="btn bg-[#FFE234] text-ink hover:-translate-y-0.5 hover:bg-white focus-visible:outline-[#FFE234]">Sumar chicken fingers <i data-lucide="plus" class="h-4 w-4"></i></a>
+            <a href="#carta" data-goto-cat="sugerencias" class="btn-ghost-dark focus-visible:outline-[#FFE234]">Verlos en la carta</a>
+          </div>
+        </div>
+
+        <div class="reveal relative lg:col-span-5" style="--d:200ms">
+          <div class="lolla__pass">
+            <div class="lolla__lanyard" aria-hidden="true"></div>
+            <div class="lolla__card">
+              <div class="lolla__slot" aria-hidden="true"></div>
+              <div class="lolla__band"><span class="lolla__band-big">Gastronomía</span><span class="lolla__band-small">Staff</span></div>
+              <img src="https://pedidos.masdelivery.com/panel/images/dishes/1783/462401/big.jpg?v=1" alt="Chicken fingers de Zomma: tiras de pollo rebozadas en panko, cereal y sésamo, con salsa alioli" width="360" height="320" loading="lazy" class="lolla__photo">
+              <div class="lolla__foot">
+                <img src="https://zomma.com.ar/wp-content/uploads/2020/10/logo.png" alt="Zomma Tapas" width="500" height="142" loading="lazy" class="h-8 w-auto invert">
+                <span class="lolla__eds">5 ediciones</span>
+              </div>
+              <div class="lolla__barcode" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="lolla__bands" aria-hidden="true">
+            <span style="--c:#D61F7C;--t:#fff;--r:-7deg">Lolla ✦ Lolla ✦ Lolla ✦ Lolla ✦ Lolla</span>
+            <span style="--c:#FFE234;--t:#15120F;--r:4deg">Lolla ✦ Lolla ✦ Lolla ✦ Lolla ✦ Lolla</span>
+            <span style="--c:#22D3EE;--t:#15120F;--r:-3deg">Lolla ✦ Lolla ✦ Lolla ✦ Lolla ✦ Lolla</span>
+            <span style="--c:#A3E635;--t:#15120F;--r:6deg">Lolla ✦ Lolla ✦ Lolla ✦ Lolla ✦ Lolla</span>
+            <span style="--c:#7C3AED;--t:#fff;--r:-5deg">Lolla ✦ Lolla ✦ Lolla ✦ Lolla ✦ Lolla</span>
+          </div>
+          <p class="mt-5 text-center text-sm font-semibold text-crema">5 pulseras, 5 ediciones</p>
+        </div>
+      </div>
+      <p class="mx-auto mt-16 max-w-7xl px-5 text-right text-xs text-crema/70 sm:px-8">Foto de fondo: <a class="underline underline-offset-2 hover:text-crema" href="https://commons.wikimedia.org/wiki/File:Lollapalooza_Argentina_2015.jpg" target="_blank" rel="noopener">“Lollapalooza Argentina 2015”</a>, Leonardo Samrani, <a class="underline underline-offset-2 hover:text-crema" href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>, vía Wikimedia Commons.</p>
+    </section>
+
+    <!-- BENEFICIOS -->
+    <!-- Toda la sección al 80%; el scroll-margin compensa el zoom para que el header fijo no la tape -->
+    <section id="beneficios" class="grain bg-ink py-20 text-crema lg:py-28" style="zoom: .8; scroll-margin-top: 90px">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <header class="mx-auto max-w-2xl text-center">
+          <p class="eyebrow reveal text-azafran">· Beneficios ·</p>
+          <h2 class="h2 reveal mt-4" style="--d:80ms">Pedí directo y ahorrá hasta un 20%</h2>
+          <p class="reveal mt-5 text-lg text-arena" style="--d:160ms">Los descuentos valen para pedidos por nuestra app, la tienda online o por teléfono.</p>
+        </header>
+
+        <div class="mt-14 grid items-stretch gap-4 lg:grid-cols-[1fr_auto_1fr_auto_0.85fr]">
+          <div class="reveal flex flex-col rounded-3xl bg-ink-800 p-7 ring-1 ring-crema/10 sm:p-8">
+            <div class="flex gap-2 text-azafran"><i data-lucide="banknote" class="h-7 w-7"></i><i data-lucide="shopping-bag" class="h-7 w-7"></i></div>
+            <p class="mt-6 font-display text-7xl font-extrabold leading-none">10%</p>
+            <h3 class="mt-3 font-display text-xl font-bold">Efectivo + take away</h3>
+            <p class="mt-2 text-arena">Pagando en efectivo y retirando tu pedido por Doblas 571.</p>
+          </div>
+
+          <div class="grid place-items-center py-1 font-display text-4xl font-bold text-pimenton-300" aria-hidden="true">+</div>
+
+          <div class="reveal flex flex-col rounded-3xl bg-ink-800 p-7 ring-1 ring-crema/10 sm:p-8" style="--d:100ms">
+            <div class="flex gap-2 text-azafran"><i data-lucide="credit-card" class="h-7 w-7"></i></div>
+            <p class="mt-6 font-display text-7xl font-extrabold leading-none">+10%</p>
+            <h3 class="mt-3 font-display text-xl font-bold">Con Club La Nación o Clarín 365</h3>
+            <p class="mt-2 text-arena">Mencioná uno de estos códigos al retirar por el local, o pedí por teléfono. Solo take away + pago en efectivo.</p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <button type="button" data-copy="CLN365" class="copy-btn group inline-flex items-center gap-2 rounded-xl border border-dashed border-azafran/60 bg-azafran/10 px-4 py-2.5 font-mono text-base font-bold tracking-wider text-azafran transition hover:bg-azafran/20" aria-label="Copiar código CLN365">
+                CLN365 <i data-lucide="copy" class="h-4 w-4 opacity-70"></i>
+              </button>
+              <button type="button" data-copy="CLN2728" class="copy-btn group inline-flex items-center gap-2 rounded-xl border border-dashed border-azafran/60 bg-azafran/10 px-4 py-2.5 font-mono text-base font-bold tracking-wider text-azafran transition hover:bg-azafran/20" aria-label="Copiar código CLN2728">
+                CLN2728 <i data-lucide="copy" class="h-4 w-4 opacity-70"></i>
+              </button>
+            </div>
+            <p id="copy-status" class="mt-2 h-5 text-sm text-pimenton-300" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="grid place-items-center py-1 font-display text-4xl font-bold text-pimenton-300" aria-hidden="true">=</div>
+
+          <div class="reveal flex flex-col justify-between rounded-3xl bg-pimenton p-7 text-white sm:p-8" style="--d:200ms">
+            <i data-lucide="sparkles" class="h-7 w-7 text-azafran"></i>
+            <div>
+              <p class="mt-6 font-display text-7xl font-extrabold leading-none">20%</p>
+              <h3 class="mt-3 font-display text-xl font-bold">Tope total acumulable</h3>
+              <p class="mt-2 text-white/85">Sumando los dos beneficios en el mismo pedido.</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="mx-auto mt-10 max-w-3xl text-center text-sm text-arena">* Los descuentos y promociones son válidos para pedidos realizados por nuestra app y/o por teléfono. No válidos en Rappi ni PedidosYa.</p>
+      </div>
+    </section>
+
+    <!-- RESEÑAS -->
+    <section aria-labelledby="resenas-titulo" class="bg-papel py-20 lg:py-24">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <header class="mx-auto max-w-2xl text-center">
+          <p class="eyebrow reveal text-pimenton">· Lo que dicen ·</p>
+          <h2 id="resenas-titulo" class="h2 reveal mt-4" style="--d:80ms">Juntadas con&nbsp;Zomma</h2>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Zomma%20Tapas%20Doblas%20571%20Caballito" target="_blank" rel="noopener" class="reveal mt-4 inline-flex items-center gap-2 text-humo underline decoration-ink/20 underline-offset-4 hover:text-ink" style="--d:140ms">
+            <svg class="h-4 w-4 text-azafran" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>
+            4,6 de 5 en Google · 336 reseñas
+          </a>
+        </header>
+        <ul id="resenas-grid" class="mt-12 grid items-start gap-6 md:grid-cols-2 xl:grid-cols-4"></ul>
+        <div class="reveal mt-10 text-center">
+          <a href="https://www.instagram.com/zommatapas/" target="_blank" rel="noopener" class="btn-ghost-light">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            Mirá más en @zommatapas
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="grain bg-ink py-20 text-crema lg:py-28">
+      <div class="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-2 lg:gap-14">
+        <div>
+          <p class="eyebrow reveal text-azafran">· Dónde estamos ·</p>
+          <h2 class="h2 reveal mt-4" style="--d:80ms">Sucursal Caballito</h2>
+          <p class="status reveal mt-5 inline-flex items-center gap-2 rounded-full bg-ink-800 px-4 py-2 text-sm ring-1 ring-crema/10" style="--d:120ms"><span class="status-dot"></span><span data-status-long>Consultá nuestros horarios</span></p>
+
+          <ul class="reveal mt-8 space-y-5 text-lg" style="--d:160ms">
+            <li class="flex gap-4">
+              <i data-lucide="map-pin" class="mt-1 h-5 w-5 shrink-0 text-pimenton-300"></i>
+              <div>
+                <p class="font-semibold">Doblas 571, Caballito, CABA</p>
+                <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Doblas%20571%2C%20Caballito%2C%20Buenos%20Aires" target="_blank" rel="noopener" class="text-[15px] text-arena underline decoration-arena/40 underline-offset-4 hover:text-crema">Cómo llegar</a>
+              </div>
+            </li>
+            <li class="flex gap-4">
+              <i data-lucide="phone" class="mt-1 h-5 w-5 shrink-0 text-pimenton-300"></i>
+              <a href="tel:+541149213662" class="font-semibold hover:text-pimenton-300">4921 3662</a>
+            </li>
+            <li class="flex gap-4">
+              <i data-lucide="message-circle" class="mt-1 h-5 w-5 shrink-0 text-pimenton-300"></i>
+              <a href="https://wa.me/5491162879400?text=%C2%A1Hola%20Zomma!" target="_blank" rel="noopener" class="font-semibold hover:text-pimenton-300">11 6287 9400 <span class="font-normal text-arena">(WhatsApp)</span></a>
+            </li>
+          </ul>
+
+          <div class="reveal mt-10" style="--d:240ms">
+            <h3 class="flex items-center gap-2 font-display text-xl font-bold"><i data-lucide="clock" class="h-5 w-5 text-pimenton-300"></i>Horarios</h3>
+            <table class="mt-4 w-full max-w-md text-[16px]">
+              <caption class="sr-only">Horarios de atención</caption>
+              <tbody class="divide-y divide-crema/10 text-arena">
+                <tr data-days="1"><td class="py-3 pr-4">Lunes</td><td class="py-3 text-right">Descansamos</td></tr>
+                <tr data-days="2,3,4"><td class="py-3 pr-4">Martes a jueves</td><td class="py-3 text-right tabular-nums">12:00 – 23:00</td></tr>
+                <tr data-days="5,6"><td class="py-3 pr-4">Viernes y sábados</td><td class="py-3 text-right tabular-nums">12:00 – 23:30</td></tr>
+                <tr data-days="0"><td class="py-3 pr-4">Domingos</td><td class="py-3 text-right tabular-nums">19:00 – 23:30</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="reveal mt-10 flex gap-3" style="--d:300ms">
+            <a href="https://www.instagram.com/zommatapas/" target="_blank" rel="noopener" aria-label="Instagram de Zomma" class="grid h-12 w-12 place-items-center rounded-full ring-1 ring-inset ring-crema/25 transition hover:bg-crema hover:text-ink">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="https://www.facebook.com/Zommatapas" target="_blank" rel="noopener" aria-label="Facebook de Zomma" class="grid h-12 w-12 place-items-center rounded-full ring-1 ring-inset ring-crema/25 transition hover:bg-crema hover:text-ink">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 .9-1h2.4V2.1L14 2.1c-3.6 0-4.4 2.7-4.4 4.4v2H7.5v3.8h2.1V22H14v-9.7h3l.4-3.8H14Z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="reveal flex min-w-0 flex-col gap-4" style="--d:160ms">
+          <div class="relative min-h-[280px] flex-1 overflow-hidden rounded-[2rem] ring-1 ring-crema/10 lg:min-h-[340px]">
+            <iframe title="Mapa: Zomma Tapas, Doblas 571, Caballito" src="https://maps.google.com/maps?q=Doblas%20571%2C%20Caballito%2C%20Ciudad%20Aut%C3%B3noma%20de%20Buenos%20Aires&amp;z=16&amp;output=embed" class="absolute inset-0 h-full w-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-ink-950 pb-28 pt-16 text-arena md:pb-12">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <div class="flex flex-col items-center gap-6 border-b border-crema/10 pb-12 text-center">
+        <img src="https://zomma.com.ar/wp-content/uploads/2020/10/logo.png" alt="Zomma Tapas" width="500" height="142" loading="lazy" class="h-12 w-auto">
+        <img src="https://zomma.com.ar/wp-content/uploads/2022/08/iconos-1.png" alt="" width="284" height="80" loading="lazy" class="h-12 w-auto opacity-60">
+        <p class="max-w-md">Tapas para compartir, bagels caseros y burgers. Delivery y take away en Caballito, Buenos Aires.</p>
+      </div>
+      <div class="grid gap-10 py-12 text-[15px] sm:grid-cols-3">
+        <div>
+          <h2 class="eyebrow text-crema">Navegación</h2>
+          <ul class="mt-4 space-y-2">
+            <li><a class="hover:text-crema" href="#tapeos">Tapeos</a></li>
+            <li><a class="hover:text-crema" href="carta/">Carta y pedido online</a></li>
+            <li><a class="hover:text-crema" href="#beneficios">Beneficios</a></li>
+            <li><a class="hover:text-crema" href="#contacto">Dónde estamos</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="eyebrow text-crema">Contacto</h2>
+          <ul class="mt-4 space-y-2">
+            <li>Doblas 571, Caballito, CABA</li>
+            <li><a class="hover:text-crema" href="tel:+541149213662">Tel. 4921 3662</a></li>
+            <li><a class="hover:text-crema" href="https://wa.me/5491162879400" target="_blank" rel="noopener">WhatsApp 11 6287 9400</a></li>
+            <li><a class="hover:text-crema" href="https://pedidos.masdelivery.com/zomma" target="_blank" rel="noopener">App de pedidos</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="eyebrow text-crema">Seguinos</h2>
+          <ul class="mt-4 space-y-2">
+            <li><a class="hover:text-crema" href="https://www.instagram.com/zommatapas/" target="_blank" rel="noopener">Instagram · @zommatapas</a></li>
+            <li><a class="hover:text-crema" href="https://www.facebook.com/Zommatapas" target="_blank" rel="noopener">Facebook · /Zommatapas</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="border-t border-crema/10 pt-8 text-center text-sm">© <span id="year">2026</span> Zomma Tapas. Precios y disponibilidad sujetos a la tienda online.</p>
+    </div>
+  </footer>
+
+  <!-- WhatsApp flotante (desktop) -->
+  <a href="https://wa.me/5491162879400?text=%C2%A1Hola%20Zomma!%20Quiero%20hacer%20un%20pedido." target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp" class="fixed bottom-6 right-6 z-40 hidden h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_12px_30px_-8px_rgba(0,0,0,.5)] transition hover:scale-105 md:grid">
+    <svg class="h-7 w-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23a8.23 8.23 0 0 1 8.23 8.24c0 4.54-3.69 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>
+  </a>
+
+  <!-- Barra de pedido (móvil) -->
+  <div id="mobile-bar" class="is-hidden fixed inset-x-0 bottom-0 z-40 border-t border-crema/10 bg-ink/95 px-4 pt-3 backdrop-blur md:hidden" style="padding-bottom: max(.75rem, env(safe-area-inset-bottom));">
+    <div class="flex items-center gap-2">
+      <a href="carta/" data-cart-cta class="btn-primary flex-1 !py-3">Pedí online <i data-lucide="shopping-bag" class="h-4 w-4"></i></a>
+      <a href="https://wa.me/5491162879400?text=%C2%A1Hola%20Zomma!%20Quiero%20hacer%20un%20pedido." target="_blank" rel="noopener" aria-label="WhatsApp" class="grid h-12 w-12 place-items-center rounded-full bg-[#25D366] text-white">
+        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23a8.23 8.23 0 0 1 8.23 8.24c0 4.54-3.69 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>
+      </a>
+      <a href="tel:+541149213662" aria-label="Llamar al 4921 3662" class="grid h-12 w-12 place-items-center rounded-full text-crema ring-1 ring-inset ring-crema/25">
+        <i data-lucide="phone" class="h-5 w-5"></i>
+      </a>
+    </div>
+  </div>
+
+  <script src="assets/catalogo.js"></script>
+  <script src="assets/zomma.js"></script>
+  <script src="assets/planilla.js"></script>
+  <script type="module">
+    // ---------- Carta (espera los precios de la planilla; usa esc() del script de abajo) ----------
+    await Zomma.cartaLista;
+    const IMG = window.ZOMMA_IMG;
+    const CARTA = window.ZOMMA_CARTA;
+
+    const tabsEl = document.getElementById('carta-tabs');
+    const panelEl = document.getElementById('carta-panel');
+
+    function cardHTML(it) {
+      const media = it.img
+        ? `<img src="${IMG(it.img)}" alt="${esc(it.n)}" width="112" height="112" loading="lazy" class="h-24 w-24 shrink-0 rounded-xl bg-ink object-cover sm:h-28 sm:w-28">`
+        : `<div class="grid h-24 w-24 shrink-0 place-items-center rounded-xl bg-ink text-azafran sm:h-28 sm:w-28"><i data-lucide="${it.icon}" class="h-8 w-8"></i></div>`;
+      const tags = [
+        it.badge ? `<span class="rounded-full bg-[#FF2E93] px-2.5 py-0.5 font-semibold text-ink">${esc(it.badge)}</span>` : '',
+        it.u ? `<span class="rounded-full bg-crema px-2.5 py-0.5 font-semibold text-ink">${it.u}</span>` : '',
+        it.veggie ? `<span class="inline-flex items-center gap-1 rounded-full bg-oliva/10 px-2.5 py-0.5 font-semibold text-oliva"><i data-lucide="leaf" class="h-3 w-3"></i>Veggie</span>` : '',
+      ].join('');
+      return `<article class="flex gap-4 rounded-2xl bg-white/80 p-3 pr-4 ring-1 ring-ink/5 transition hover:bg-white hover:shadow-[0_16px_32px_-20px_rgba(70,35,10,.45)]">
+        ${media}
+        <div class="flex min-w-0 flex-1 flex-col">
+          <div class="flex items-start justify-between gap-2"><h3 class="font-display text-lg font-bold leading-tight">${esc(it.n)}</h3>${it.sinTacc ? Zomma.sinTaccHTML : ''}</div>
+          <p class="mt-1 text-[15px] leading-snug text-humo">${esc(it.d)}</p>
+          ${tags ? `<div class="mt-2 flex flex-wrap gap-1.5 text-xs">${tags}</div>` : ''}
+          <div class="mt-auto flex items-center justify-between gap-3 pt-3">
+            <span class="font-display text-lg font-bold tabular-nums">${Zomma.pesos(it.precio)}</span>
+            <a href="carta/?agregar=${it.id}" class="inline-flex items-center gap-1 rounded-full bg-pimenton px-3.5 py-1.5 text-sm font-semibold text-white transition hover:bg-pimenton-600" aria-label="Sumar ${esc(it.n)} al pedido"><i data-lucide="plus" class="h-4 w-4"></i>Sumar</a>
+          </div>
+        </div>
+      </article>`;
+    }
+
+    function selectCat(id, focus = false) {
+      const cat = CARTA.find(c => c.id === id) || CARTA[0];
+      tabsEl.querySelectorAll('[role="tab"]').forEach(t => {
+        const on = t.dataset.cat === cat.id;
+        t.setAttribute('aria-selected', on);
+        t.tabIndex = on ? 0 : -1;
+        t.className = 'shrink-0 rounded-full px-4 py-2 text-[15px] font-semibold transition ' +
+          (on ? 'bg-ink text-crema' : 'bg-crema text-ink hover:bg-ink/10');
+        if (on) {
+          panelEl.setAttribute('aria-labelledby', t.id);
+          if (focus) t.focus({ preventScroll: true });
+          tabsEl.scrollTo({ left: t.offsetLeft - (tabsEl.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' });
+        }
+      });
+      panelEl.innerHTML = cat.items.map(cardHTML).join('');
+      panelEl.classList.remove('panel-in'); void panelEl.offsetWidth; panelEl.classList.add('panel-in');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    tabsEl.innerHTML = CARTA.map(c =>
+      `<button type="button" role="tab" id="tab-${c.id}" data-cat="${c.id}" aria-controls="carta-panel">${c.nombre} <span class="ml-1 opacity-60">${c.items.length}</span></button>`
+    ).join('');
+    tabsEl.addEventListener('click', e => { const t = e.target.closest('[role="tab"]'); if (t) selectCat(t.dataset.cat); });
+    tabsEl.addEventListener('keydown', e => {
+      const tabs = [...tabsEl.querySelectorAll('[role="tab"]')];
+      const i = tabs.indexOf(document.activeElement);
+      if (i < 0) return;
+      let n = null;
+      if (e.key === 'ArrowRight') n = (i + 1) % tabs.length;
+      if (e.key === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+      if (e.key === 'Home') n = 0;
+      if (e.key === 'End') n = tabs.length - 1;
+      if (n !== null) { e.preventDefault(); selectCat(tabs[n].dataset.cat, true); }
+    });
+    selectCat('burgers');
+
+    document.querySelectorAll('[data-goto-cat]').forEach(a => a.addEventListener('click', () => selectCat(a.dataset.gotoCat)));
+  </script>
+  <script>
+    const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+    // ---------- Horario en vivo (hora de Buenos Aires) ----------
+    const HORARIOS = { 0: [19 * 60, 23 * 60 + 30], 1: null, 2: [720, 1380], 3: [720, 1380], 4: [720, 1380], 5: [720, 1410], 6: [720, 1410] };
+    const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+    const hhmm = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+
+    function ahoraBA() {
+      const p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Argentina/Buenos_Aires', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+      const get = t => p.find(x => x.type === t).value;
+      return { dia: { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[get('weekday')], min: (+get('hour') % 24) * 60 + +get('minute') };
+    }
+
+    function estado() {
+      const { dia, min } = ahoraBA();
+      const hoy = HORARIOS[dia];
+      if (hoy && min >= hoy[0] && min < hoy[1]) return { abierto: true, corto: 'Abierto ahora', largo: `Abierto ahora · hasta las ${hhmm(hoy[1])} h`, dia };
+      if (hoy && min < hoy[0]) return { abierto: false, corto: `Abrimos hoy ${hhmm(hoy[0])} h`, largo: `Cerrado · abrimos hoy a las ${hhmm(hoy[0])} h`, dia };
+      for (let k = 1; k <= 7; k++) {
+        const d = (dia + k) % 7, h = HORARIOS[d];
+        if (!h) continue;
+        const cuando = k === 1 ? 'mañana' : `el ${DIAS[d]}`;
+        return { abierto: false, corto: `Abrimos ${cuando} ${hhmm(h[0])} h`, largo: `Cerrado · abrimos ${cuando} a las ${hhmm(h[0])} h`, dia };
+      }
+    }
+
+    function pintarEstado() {
+      const e = estado();
+      document.querySelectorAll('.status').forEach(el => el.classList.toggle('is-open', e.abierto));
+      document.querySelectorAll('[data-status-short]').forEach(el => el.textContent = e.corto);
+      document.querySelectorAll('[data-status-long]').forEach(el => el.textContent = e.largo);
+      document.querySelectorAll('tr[data-days]').forEach(tr => tr.classList.toggle('is-today', tr.dataset.days.split(',').includes(String(e.dia))));
+    }
+    pintarEstado();
+    setInterval(pintarEstado, 60000);
+
+    // ---------- Copiar códigos ----------
+    const copyStatus = document.getElementById('copy-status');
+    document.querySelectorAll('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
+      const code = btn.dataset.copy;
+      try { await navigator.clipboard.writeText(code); copyStatus.textContent = `Código ${code} copiado`; }
+      catch { copyStatus.textContent = `Tu código: ${code}`; }
+      clearTimeout(btn._t);
+      btn._t = setTimeout(() => { copyStatus.textContent = ''; }, 2500);
+    }));
+
+    // ---------- Header, barra móvil y scrollspy ----------
+    const header = document.getElementById('site-header');
+    const bar = document.getElementById('mobile-bar');
+    const hero = document.getElementById('inicio');
+    const onScroll = () => {
+      header.classList.toggle('is-scrolled', window.scrollY > 24);
+      bar.classList.toggle('is-hidden', window.scrollY < hero.offsetHeight * 0.6);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    const navLinks = [...document.querySelectorAll('.nav-link')];
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        navLinks.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id ? 'true' : 'false'));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['inicio', 'tapeos', 'carta', 'beneficios', 'contacto'].forEach(id => spy.observe(document.getElementById(id)));
+
+    // ---------- Menú móvil ----------
+    const menu = document.getElementById('mobile-menu');
+    const toggle = document.getElementById('menu-toggle');
+    const closeBtn = document.getElementById('menu-close');
+    const openMenu = () => { menu.hidden = false; toggle.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; closeBtn.focus(); };
+    const closeMenu = (restore = true) => { menu.hidden = true; toggle.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; if (restore) toggle.focus(); };
+    toggle.addEventListener('click', openMenu);
+    closeBtn.addEventListener('click', () => closeMenu());
+    menu.querySelectorAll('.mobile-link').forEach(a => a.addEventListener('click', () => closeMenu(false)));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) closeMenu(); });
+
+    // ---------- Animaciones al aparecer ----------
+    const io = new IntersectionObserver(entries => entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); }
+    }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    const enPedido = Zomma.cantidad();
+    if (enPedido) document.querySelectorAll('[data-cart-cta]').forEach((a) => { a.firstChild.textContent = `Tu pedido (${enPedido}) `; });
+
+    // ---------- reseñas ----------
+    // Reseñas reales copiadas tal cual de la ficha de Google Maps (octubre 2026, publicadas entre junio y agosto).
+    // Para cambiarlas: copiar texto, nombre y estrellas de una reseña de Google y agregarla acá.
+    const RESENAS = [
+      { texto: 'Deliciosas tapas! El pesto de rúcula sobre las tapas es increíble. Riquísimo. Volveré a comprar.', autor: 'Jessica Boianover', fuente: 'Google Maps', estrellas: 5 },
+      { texto: 'Buenísimo! Fui para canjear el brownie con dulce de leche y nuez de pasito y conocí un lugar al que voy a volver. El brownie estaba riquísimo y súper húmedo y viendo el menú, me dieron ganas de probar otras cosas. Además, la atención fue muy buena. Lo recomiendo mucho.', autor: 'Tizi Henrik', fuente: 'Google Maps', estrellas: 5 },
+      { texto: 'Fuimos por la aplicación de pasito, canjeamos unos aros de cebolla que estaban muy ricos. La atención excelente y muy buena predisposición del señor que atiende. El brownie con dulce de leche muy rico también. El lugar es para Take Away, no tiene mesas para sentarse ahi.', autor: 'dana sergi', fuente: 'Google Maps', estrellas: 5 },
+      { texto: 'Intercambié unos aros de cebolla gracias a la aplicación Pasito y estaban muy ricas, además nos dieron una salsa barbacoa para complementar lo que habíamos pedido. No le pregunté el nombre de la chica del sábado por el mediodía pero nos atendió muy bien y con mucha buena onda. Recomendable lugar para pedir y es solo Take Away.', autor: 'Matias Lopez', fuente: 'Google Maps', estrellas: 5 },
+    ];
+    (() => {
+      const grid = document.getElementById('resenas-grid');
+      if (!grid) return;
+      const star = (on, s) => `<svg class="estrella h-5 w-5 ${on ? 'text-azafran' : 'text-ink/15'}" style="--s:${s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>`;
+      grid.innerHTML = RESENAS.map((r, i) => `
+        <li class="resena reveal" style="--d:${i * 110}ms">
+          <figure class="resena-card rounded-3xl bg-white p-6 text-ink shadow-[0_18px_40px_-24px_rgba(70,35,10,.45)] ring-1 ring-ink/5" style="--r:${i % 2 ? 1.2 : -1.2}deg; --f:${i * -1.4}s">
+            <div class="flex items-center justify-between">
+              <div class="flex gap-0.5" role="img" aria-label="${r.estrellas} de 5 estrellas">${[1, 2, 3, 4, 5].map((n) => star(n <= r.estrellas, n - 1)).join('')}</div>
+              <span class="-mb-6 font-serif text-6xl leading-none text-pimenton/25" aria-hidden="true">“</span>
+            </div>
+            <blockquote class="mt-4 text-[16px] leading-relaxed">${esc(r.texto)}</blockquote>
+            <figcaption class="mt-5 flex items-center gap-3 border-t border-ink/5 pt-4">
+              <span class="grid h-10 w-10 place-items-center rounded-full bg-pimenton font-display font-bold uppercase text-white" aria-hidden="true">${esc(r.autor.replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ]/g, '').charAt(0) || 'Z')}</span>
+              <span class="leading-tight"><span class="block font-semibold">${esc(r.autor)}</span><span class="text-sm text-humo">${esc(r.fuente)}</span></span>
+            </figcaption>
+          </figure>
+        </li>`).join('');
+      grid.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    })();
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    if (window.lucide) lucide.createIcons();
+  </script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer onload="lucide.createIcons()"></script>
+</body>
+</html>
