@@ -51,6 +51,54 @@
     return null;
   };
 
+  // ---------- foto ampliada ----------
+  // Tocar la foto de un producto (un botón con data-foto) la muestra grande. Se cierra tocando afuera, con la cruz o con Escape.
+  let visor, visorFoco;
+  function cerrarFoto() {
+    if (!visor || visor.hidden) return;
+    visor.hidden = true;
+    document.documentElement.style.overflow = '';
+    visorFoco?.focus();
+  }
+  function abrirFoto(src, titulo) {
+    if (!visor) {
+      const css = document.createElement('style');
+      css.textContent = `
+        .visor-foto { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 24px; background: rgba(22,17,13,.84); backdrop-filter: blur(4px); animation: visor-in .2s ease; }
+        .visor-foto[hidden] { display: none; }
+        .visor-foto figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: min(92vw, 720px); }
+        .visor-foto img { max-width: 100%; max-height: 76vh; border-radius: 20px; object-fit: contain; box-shadow: 0 30px 80px -20px rgba(0,0,0,.8); animation: visor-zoom .28s cubic-bezier(.2,.8,.2,1); }
+        .visor-foto figcaption { color: #F3EADB; font: 600 17px/1.3 'DM Sans', system-ui, sans-serif; text-align: center; }
+        .visor-foto button { position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; border: 0; border-radius: 999px; background: rgba(255,255,255,.14); color: #fff; font-size: 26px; line-height: 44px; cursor: pointer; }
+        .visor-foto button:hover { background: rgba(255,255,255,.24); }
+        @keyframes visor-in { from { opacity: 0; } }
+        @keyframes visor-zoom { from { opacity: 0; transform: scale(.92); } }
+        @media (prefers-reduced-motion: reduce) { .visor-foto, .visor-foto img { animation: none; } }`;
+      document.head.appendChild(css);
+      visor = document.createElement('div');
+      visor.className = 'visor-foto';
+      visor.setAttribute('role', 'dialog');
+      visor.setAttribute('aria-modal', 'true');
+      visor.innerHTML = '<figure><img alt=""><figcaption></figcaption></figure><button type="button" aria-label="Cerrar foto">×</button>';
+      visor.addEventListener('click', (e) => { if (!e.target.closest('img')) cerrarFoto(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarFoto(); });
+      document.body.appendChild(visor);
+    }
+    visor.querySelector('img').src = src;
+    visor.querySelector('img').alt = titulo;
+    visor.querySelector('figcaption').textContent = titulo;
+    visor.setAttribute('aria-label', titulo || 'Foto');
+    visor.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    visor.querySelector('button').focus();
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-foto]');
+    if (!b) return;
+    visorFoco = b;
+    abrirFoto(b.dataset.foto, b.dataset.titulo || '');
+  });
+
   // ---------- abierto desde el disco: las carpetas no abren su index.html solas ----------
   if (location.protocol === 'file:') {
     document.addEventListener('click', (e) => {

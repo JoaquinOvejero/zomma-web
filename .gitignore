@@ -1,3 +1,6 @@
 # Capturas viejas y exportación vieja de la planilla: no son parte de la web
 capturas/
 carta-zomma.csv
+
+# Configuración del chequeo de diseño: no es parte de la web
+.impeccable/

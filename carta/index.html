@@ -380,9 +380,14 @@
 
     // ---------- catálogo ----------
     const catalogo = document.getElementById('catalogo');
-    const media = (it, size) => it.img
-      ? `<img src="${IMG(it.img)}" alt="" width="112" height="112" loading="lazy" class="${size} shrink-0 rounded-xl bg-ink object-cover">`
-      : `<span class="${size} grid shrink-0 place-items-center rounded-xl bg-ink text-azafran">${ICON[it.icon] || ''}</span>`;
+    // En las tarjetas la foto es un botón que la abre en grande (ver zomma.js); en el carrito, una miniatura común.
+    const media = (it, size, ampliable = false) => {
+      if (!it.img) return `<span class="${size} grid shrink-0 place-items-center rounded-xl bg-ink text-azafran">${ICON[it.icon] || ''}</span>`;
+      const img = `<img src="${IMG(it.img)}" alt="" width="112" height="112" loading="lazy" class="${size} block shrink-0 rounded-xl bg-ink object-cover">`;
+      return ampliable
+        ? `<button type="button" data-foto="${esc(IMG(it.img))}" data-titulo="${esc(it.n)}" aria-label="Ver foto de ${esc(it.n)}" class="shrink-0 self-start cursor-zoom-in rounded-xl transition active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pimenton">${img}</button>`
+        : img;
+    };
 
     const tope = (q) => (q >= MAX_UNIDADES ? `disabled title="Máximo ${MAX_UNIDADES} unidades por producto"` : '');
 
@@ -413,7 +418,7 @@
         <div class="grid gap-3 sm:grid-cols-2">
           ${cat.items.map((it) => `
             <article id="p-${it.id}" class="product flex gap-4 rounded-2xl bg-white p-3 pr-4 ring-1 ring-ink/5 transition hover:shadow-[0_16px_32px_-20px_rgba(70,35,10,.45)]" data-search="${esc(norm(`${it.n} ${it.d} ${cat.nombre} ${it.veggie ? 'veggie vegetariano' : ''} ${it.sinTacc ? 'sin tacc celiaco gluten' : ''}`))}">
-              ${media(it, 'h-24 w-24 sm:h-28 sm:w-28')}
+              ${media(it, 'h-24 w-24 sm:h-28 sm:w-28', true)}
               <div class="flex min-w-0 flex-1 flex-col">
                 <div class="flex items-start justify-between gap-2"><h3 class="font-display text-lg font-bold leading-tight">${esc(it.n)}</h3>${it.sinTacc ? Zomma.sinTaccHTML : ''}</div>
                 <p class="mt-1 text-[15px] leading-snug text-humo">${esc(it.d)}</p>
@@ -431,13 +436,22 @@
     const chips = document.getElementById('chips');
     chips.innerHTML = CARTA.map((c) => `<li><a class="chip block rounded-full bg-white px-4 py-2 text-sm font-semibold ring-1 ring-inset ring-ink/10 transition hover:ring-ink/30" href="#cat-${c.id}">${esc(c.nombre)}</a></li>`).join('');
     const chipLinks = [...chips.querySelectorAll('a')];
+    // Corre la barra solo lo justo para que la categoría activa se vea entera. La posición se mide contra la barra
+    // (no con offsetLeft, que en celular incluye la lupa y cortaba la primera categoría).
+    function mostrarChip(a) {
+      const barra = chips.parentElement;
+      const b = barra.getBoundingClientRect(), c = a.getBoundingClientRect();
+      const margen = 8;
+      if (c.left < b.left + margen) barra.scrollTo({ left: barra.scrollLeft + c.left - b.left - margen, behavior: 'smooth' });
+      else if (c.right > b.right - margen) barra.scrollTo({ left: barra.scrollLeft + c.right - b.right + margen, behavior: 'smooth' });
+    }
     const spy = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         if (!e.isIntersecting) return;
         chipLinks.forEach((a) => {
           const on = a.getAttribute('href') === '#' + e.target.id;
           a.setAttribute('aria-current', on ? 'true' : 'false');
-          if (on) chips.parentElement.scrollTo({ left: a.offsetLeft - 20, behavior: 'smooth' });
+          if (on) mostrarChip(a);
         });
       });
     }, { rootMargin: '-180px 0px -65% 0px' });
@@ -765,14 +779,14 @@
     // ---------- comanda en texto ----------
     // Ticket de ancho fijo entre ``` para que WhatsApp lo muestre en monoespaciada (28 columnas entran en un celular chico).
     // WhatsApp no aplica negrita dentro de ```, así que el nombre y la dirección del cliente cortan el bloque y van en letra normal.
-    // El encabezado va fuera del bloque (ningún bloque puede empezar con espacios) y se centra con espacios de cifra (U+2007),
-    // más angostos que un carácter monoespaciado. Sangrías ajustadas a mano mirando el mensaje en WhatsApp.
+    // El encabezado va dentro del bloque, centrado con espacios: así queda igual en el celular y en la compu.
+    // El bloque arranca con una raya porque WhatsApp no respeta espacios al principio del primer renglón.
     const ANCHO = 28;
-    const FS = ' ';
     const limpio = (s) => String(s).normalize('NFC').replace(/[−–—]/g, '-').replace(/×/g, 'x').replace(/`/g, "'").replace(/\s+/g, ' ').trim();
     const sinMarcas = (s) => limpio(s).replace(/[*_~]/g, '');
     const fila = (a, b) => a + ' '.repeat(Math.max(1, ANCHO - a.length - b.length)) + b;
     const raya = (c = '_') => c.repeat(ANCHO);
+    const centro = (s) => ' '.repeat(Math.max(0, Math.floor((ANCHO - s.length) / 2))) + s;
 
     function partir(str, max) {
       const lines = [];
@@ -790,12 +804,9 @@
       const { t } = o;
       const partes = [];
       const mono = (...ls) => ls.forEach((x) => partes.push(['mono', x]));
-      const negrita = (x, sangria = 0) => partes.push(['negrita', x, sangria]);
-      const normal = (x, sangria = 0) => partes.push(['normal', x, sangria]);
+      const negrita = (x) => partes.push(['negrita', x]);
 
-      normal('Z O M M A', 17);
-      normal('· TAPAS ·', 19);
-      normal('Doblas 571 · Caballito', 6);
+      mono(raya(), centro('Z O M M A'), centro('· TAPAS ·'), centro('Doblas 571 · Caballito'));
       mono(raya(), fila('COMANDA', o.fecha.replace(' h', '')), fila(o.numero, o.entrega === 'delivery' ? '[DELIVERY]' : '[RETIRO]'), raya());
       mono('CLIENTE'); negrita(sinMarcas(o.nombre));
       if (o.entrega === 'delivery') {
@@ -818,28 +829,27 @@
       if (o.entrega === 'delivery') mono(fila('Envío', t.envio != null ? pesos(t.envio) : 'a confirmar'));
       mono(raya('='), fila('TOTAL', pesos(t.total)), raya('='));
       if (o.notas) mono('ACLARACIONES', ...partir(o.notas, ANCHO));
-      mono(raya(), ' '.repeat(9) + '¡Gracias!');
+      mono(raya(), centro('¡Gracias!'));
 
       // Arma el mensaje juntando las líneas monoespaciadas seguidas en un solo bloque.
       // Las ``` van pegadas al texto para no sumar renglones vacíos (por eso ningún bloque empieza con espacios).
       const lineas = [`Pedido ${o.numero}`];
       let bloque = [];
       const cerrar = () => { if (bloque.length) lineas.push('```' + bloque.join('\n') + '```'); bloque = []; };
-      for (const [tipo, texto, extra] of partes) {
+      for (const [tipo, texto] of partes) {
         if (tipo === 'mono') { bloque.push(texto); continue; }
         cerrar();
-        lineas.push(FS.repeat(extra) + (tipo === 'negrita' ? `*${texto}*` : texto));
+        lineas.push(`*${texto}*`);
       }
       cerrar();
       return { partes, mensaje: lineas.join('\n') };
     }
 
-    // En la vista previa el encabezado se centra con CSS: los espacios de cifra solo sirven en WhatsApp.
     function pintarComanda(partes) {
       const caja = document.getElementById('comanda-ticket');
-      caja.replaceChildren(...partes.map(([tipo, texto, extra]) => {
+      caja.replaceChildren(...partes.map(([tipo, texto]) => {
         const el = document.createElement('div');
-        el.className = tipo === 'mono' ? 'whitespace-pre' : `whitespace-pre-wrap font-sans text-[1.05em]${tipo === 'negrita' ? ' font-bold' : ''}${extra ? ' text-center' : ''}`;
+        el.className = tipo === 'mono' ? 'whitespace-pre' : 'whitespace-pre-wrap font-sans text-[1.05em] font-bold';
         el.textContent = texto;
         return el;
       }));

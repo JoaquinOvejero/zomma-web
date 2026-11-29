@@ -695,7 +695,7 @@
 
     function cardHTML(it) {
       const media = it.img
-        ? `<img src="${IMG(it.img)}" alt="${esc(it.n)}" width="112" height="112" loading="lazy" class="h-24 w-24 shrink-0 rounded-xl bg-ink object-cover sm:h-28 sm:w-28">`
+        ? `<button type="button" data-foto="${esc(IMG(it.img))}" data-titulo="${esc(it.n)}" aria-label="Ver foto de ${esc(it.n)}" class="shrink-0 self-start cursor-zoom-in rounded-xl transition active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pimenton"><img src="${IMG(it.img)}" alt="" width="112" height="112" loading="lazy" class="block h-24 w-24 rounded-xl bg-ink object-cover sm:h-28 sm:w-28"></button>`
         : `<div class="grid h-24 w-24 shrink-0 place-items-center rounded-xl bg-ink text-azafran sm:h-28 sm:w-28"><i data-lucide="${it.icon}" class="h-8 w-8"></i></div>`;
       const tags = [
         it.badge ? `<span class="rounded-full bg-[#FF2E93] px-2.5 py-0.5 font-semibold text-ink">${esc(it.badge)}</span>` : '',
