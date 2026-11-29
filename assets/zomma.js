@@ -99,6 +99,31 @@
     abrirFoto(b.dataset.foto, b.dataset.titulo || '');
   });
 
+  // ---------- aviso de cookies ----------
+  // La web no usa cookies propias ni seguimiento; el aviso solo informa el uso del almacenamiento local y se muestra una vez.
+  const AVISO = 'zomma-aviso-cookies-v1';
+  const base = (document.currentScript?.getAttribute('src') || '').replace(/assets\/zomma\.js.*$/, '');
+  let avisado = false;
+  try { avisado = !!localStorage.getItem(AVISO); } catch {}
+  if (!avisado) {
+    const mostrarAviso = () => {
+      const aviso = document.createElement('div');
+      aviso.setAttribute('role', 'region');
+      aviso.setAttribute('aria-label', 'Aviso de cookies');
+      aviso.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:70;max-width:420px;margin-left:auto;margin-right:auto;'
+        + 'display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:#15120F;color:#F4ECDF;'
+        + "font:14px/1.45 'DM Sans',system-ui,sans-serif;box-shadow:0 18px 40px -16px rgba(0,0,0,.7)";
+      aviso.innerHTML = `<p style="margin:0">No usamos cookies de publicidad ni de seguimiento: tu navegador solo guarda tu pedido. <a href="${base}legal/#cookies" style="color:#E9A23B;text-decoration:underline;text-underline-offset:3px">Más info</a></p>`
+        + '<button type="button" style="flex:none;border:0;border-radius:999px;padding:9px 16px;background:#F4ECDF;color:#15120F;font:600 14px \'DM Sans\',system-ui,sans-serif;cursor:pointer">Entendido</button>';
+      aviso.querySelector('button').addEventListener('click', () => {
+        try { localStorage.setItem(AVISO, '1'); } catch {}
+        aviso.remove();
+      });
+      document.body.appendChild(aviso);
+    };
+    if (document.body) mostrarAviso(); else document.addEventListener('DOMContentLoaded', mostrarAviso);
+  }
+
   // ---------- abierto desde el disco: las carpetas no abren su index.html solas ----------
   if (location.protocol === 'file:') {
     document.addEventListener('click', (e) => {

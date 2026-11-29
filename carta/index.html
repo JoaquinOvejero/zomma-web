@@ -265,7 +265,7 @@
           <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm4.52 11.99c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>
           Ver comanda y enviar
         </button>
-        <p class="text-center text-xs leading-relaxed text-humo">Vas a ver la comanda antes de mandarla por WhatsApp. Confirmamos el total y la demora por ahí.</p>
+        <p class="text-center text-xs leading-relaxed text-humo">Vas a ver la comanda antes de mandarla por WhatsApp. Confirmamos el total y la demora por ahí. Al enviarla aceptás los <a class="underline underline-offset-2 hover:text-ink" href="../legal/#terminos">términos</a> y la <a class="underline underline-offset-2 hover:text-ink" href="../legal/#privacidad">política de privacidad</a>.</p>
         <button type="button" id="clear-cart" class="mx-auto block text-sm font-semibold text-humo underline underline-offset-4 hover:text-pimenton">Vaciar pedido</button>
       </form>
     </div>
@@ -284,6 +284,25 @@
         <li><a class="hover:text-crema" href="https://pedidos.masdelivery.com/zomma" target="_blank" rel="noopener">También en nuestra app</a></li>
         <li><a class="hover:text-crema" href="../">Volver al inicio</a></li>
       </ul>
+    </div>
+    <div class="mx-auto mt-10 max-w-7xl px-5 sm:px-8">
+      <!-- Información legal obligatoria: Res. 274/2021 (reclamos), Disp. 954/2025 (arrepentimiento), Ley 24.788 (alcohol), Data Fiscal de ARCA -->
+      <div class="border-t border-crema/10 pt-8 text-sm">
+        <ul class="flex flex-wrap justify-center gap-x-5 gap-y-2 text-center">
+          <li><a class="hover:text-crema underline-offset-4 hover:underline" href="../legal/#terminos">Términos y condiciones</a></li>
+          <li><a class="hover:text-crema underline-offset-4 hover:underline" href="../legal/#privacidad">Privacidad</a></li>
+          <li><a class="hover:text-crema underline-offset-4 hover:underline" href="../legal/#cookies">Cookies</a></li>
+          <li><a class="font-semibold text-crema underline underline-offset-4" href="../legal/#arrepentimiento">Botón de arrepentimiento</a></li>
+          <li><a class="hover:text-crema underline-offset-4 hover:underline" href="https://www.argentina.gob.ar/produccion/defensadelconsumidor/formulario" target="_blank" rel="noopener">Defensa de las y los Consumidores. Para reclamos ingrese aquí</a></li>
+        </ul>
+        <div class="mt-6 flex flex-col items-center gap-4 text-center text-xs sm:flex-row sm:justify-center sm:text-left">
+          <span class="grid h-16 w-16 shrink-0 place-items-center rounded-md border border-dashed border-arena/50 px-1 text-[10px] leading-tight text-azafran">[QR Data Fiscal de ARCA]</span>
+          <div class="space-y-1">
+            <p>Precios finales en pesos, IVA incluido. Prohibida la venta de bebidas alcohólicas a menores de 18 años. Beber con moderación.</p>
+            <p><span class="text-azafran">[Razón social]</span> · CUIT <span class="text-azafran">[CUIT]</span> · Doblas 571, Caballito, CABA · © <span data-year>2026</span> Zomma Tapas</p>
+          </div>
+        </div>
+      </div>
     </div>
   </footer>
 
@@ -415,6 +434,7 @@
           <h2 id="h-${cat.id}" class="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">${esc(cat.nombre)}</h2>
           <span class="text-sm text-humo">${cat.items.length} ${cat.items.length === 1 ? 'opción' : 'opciones'}</span>
         </div>
+        ${cat.id === 'bebidas' ? '<p class="-mt-2 mb-4 text-sm text-humo">Prohibida la venta de bebidas alcohólicas a menores de 18 años. Beber con moderación.</p>' : ''}
         <div class="grid gap-3 sm:grid-cols-2">
           ${cat.items.map((it) => `
             <article id="p-${it.id}" class="product flex gap-4 rounded-2xl bg-white p-3 pr-4 ring-1 ring-ink/5 transition hover:shadow-[0_16px_32px_-20px_rgba(70,35,10,.45)]" data-search="${esc(norm(`${it.n} ${it.d} ${cat.nombre} ${it.veggie ? 'veggie vegetariano' : ''} ${it.sinTacc ? 'sin tacc celiaco gluten' : ''}`))}">

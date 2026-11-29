@@ -659,7 +659,23 @@
           </ul>
         </div>
       </div>
-      <p class="border-t border-crema/10 pt-8 text-center text-sm">© <span id="year">2026</span> Zomma Tapas. Precios y disponibilidad sujetos a la tienda online.</p>
+      <!-- Información legal obligatoria: Res. 274/2021 (reclamos), Disp. 954/2025 (arrepentimiento), Ley 24.788 (alcohol), Data Fiscal de ARCA -->
+      <div class="border-t border-crema/10 pt-8 text-sm">
+        <ul class="flex flex-wrap justify-center gap-x-5 gap-y-2 text-center">
+          <li><a class="hover:text-crema underline-offset-4 hover:underline" href="legal/#terminos">Términos y condiciones</a></li>
+          <li><a class="hover:text-crema underline-offset-4 hover:underline" href="legal/#privacidad">Privacidad</a></li>
+          <li><a class="hover:text-crema underline-offset-4 hover:underline" href="legal/#cookies">Cookies</a></li>
+          <li><a class="font-semibold text-crema underline underline-offset-4" href="legal/#arrepentimiento">Botón de arrepentimiento</a></li>
+          <li><a class="hover:text-crema underline-offset-4 hover:underline" href="https://www.argentina.gob.ar/produccion/defensadelconsumidor/formulario" target="_blank" rel="noopener">Defensa de las y los Consumidores. Para reclamos ingrese aquí</a></li>
+        </ul>
+        <div class="mt-6 flex flex-col items-center gap-4 text-center text-xs sm:flex-row sm:justify-center sm:text-left">
+          <span class="grid h-16 w-16 shrink-0 place-items-center rounded-md border border-dashed border-arena/50 px-1 text-[10px] leading-tight text-azafran">[QR Data Fiscal de ARCA]</span>
+          <div class="space-y-1">
+            <p>Precios finales en pesos, IVA incluido. Prohibida la venta de bebidas alcohólicas a menores de 18 años. Beber con moderación.</p>
+            <p><span class="text-azafran">[Razón social]</span> · CUIT <span class="text-azafran">[CUIT]</span> · Doblas 571, Caballito, CABA · © <span data-year>2026</span> Zomma Tapas</p>
+          </div>
+        </div>
+      </div>
     </div>
   </footer>
 
@@ -871,7 +887,7 @@
       grid.querySelectorAll('.reveal').forEach((el) => io.observe(el));
     })();
 
-    document.getElementById('year').textContent = new Date().getFullYear();
+    document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
     if (window.lucide) lucide.createIcons();
   </script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer onload="lucide.createIcons()"></script>
